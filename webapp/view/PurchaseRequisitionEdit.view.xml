@@ -1,0 +1,103 @@
+<mvc:View
+    controllerName="managepr.managepr.controller.PurchaseRequisitionEdit"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form"
+    displayBlock="true">
+
+    <Page id="eprPage" showHeader="false" class="bizLandingPage">
+        <content>
+            <VBox id="eprBgVBox" class="bizBg fullHeight" width="100%">
+                
+                <HBox id="eprTopNav" class="bizTopNav" justifyContent="SpaceBetween" alignItems="Center">
+          <HBox id="dashsssBrand" class="bizBrand" alignItems="Center">
+  
+  <VBox id="dashLSBox" class="bizLogoBox" justifyContent="Center" alignItems="Center">
+    <core:Icon id="qaa" src="sap-icon://cart-approval" />
+  </VBox>
+  
+  <Text id="dasandsTxt" text="SMART PROCUREMENT" class="bizBrandText"/>
+
+</HBox>
+                </HBox>
+
+                <VBox id="eprContentWrapper" class="workspacesSection" busy="{editModel>/busy}">
+                    
+                    <HBox id="eprHdrTitleBox" alignItems="Center" class="sapUiSmallMarginBottom">
+                        <core:Icon id="eprHdrIcon" src="sap-icon://form" class="sapUiTinyMarginEnd" color="#0A6ED1"/>
+                        <Title id="eprHdrTitle" text="Header Details" level="H4" class="bizSectionTitle"/>
+                    </HBox>
+                    
+                    <VBox id="eprHdrPanel" class="elevatedTable sapUiMediumMarginBottom sapUiContentPadding">
+                        <form:SimpleForm id="eprHdrForm" editable="true" layout="ResponsiveGridLayout" columnsL="2" columnsM="2">
+                            <form:content>
+                                <Label id="eprLblType" text="Type" />
+                                <Input id="eprInpType" value="{editModel>/PurchaseRequisitionType}" required="true" class="uiInput"/>
+                                
+                                <Label id="eprLblDesc" text="Description" />
+                                <Input id="eprInpDesc" value="{editModel>/PurReqnDescription}" required="true" class="uiInput"/>
+                            </form:content>
+                        </form:SimpleForm>
+                    </VBox>
+
+                    <HBox id="eprItemsTitleBox" alignItems="Center" class="sapUiSmallMarginBottom">
+                        <core:Icon id="eprItemsIcon" src="sap-icon://cart-5" class="sapUiTinyMarginEnd" color="#0A6ED1"/>
+                        <Title id="eprItemsTitle" text="Items Overview" level="H4" class="bizSectionTitle"/>
+                    </HBox>
+
+                    <Table 
+                        id="eprItemsTable"
+                        class="elevatedTable"
+                        inset="false"
+                        items="{editModel>/Items}">
+                        
+                        <columns>
+                            <Column id="eprColItem" width="4rem">
+                                <Text id="eprTxtColItem" text="Item" />
+                            </Column>
+                            <Column id="eprColMat">
+                                <Text id="eprTxtColMat" text="Material"/>
+                            </Column>
+                            <Column id="eprColText">
+                                <Text id="eprTxtColText" text="Text"/>
+                            </Column>
+                            <Column id="eprColPlant" width="5rem">
+                                <Text id="eprTxtColPlant" text="Plant" />
+                            </Column>
+                            <Column id="eprColQty" width="5rem" hAlign="End">
+                                <Text id="eprTxtColQty" text="Qty" />
+                            </Column>
+                            <Column id="eprColUnit" width="5rem">
+                                <Text id="eprTxtColUnit" text="Unit"/>
+                            </Column>
+                            <Column id="eprColPrice" width="8rem" hAlign="End">
+                                <Text id="eprTxtColPrice" text="Price"/>
+                            </Column>
+                        </columns>
+                        
+                        <items>
+                            <ColumnListItem id="eprItemRow">
+                                <cells>
+                                    <Text id="eprCellItemNo" text="{editModel>PurchaseRequisitionItem}" />
+                                    <Input id="eprCellMat" value="{editModel>Material}" class="uiInput"/>
+                                    <Input id="eprCellText" value="{editModel>PurchaseRequisitionItemText}" class="uiInput"/>
+                                    <Input id="eprCellPlant" value="{editModel>Plant}" class="uiInput"/>
+                                    <Input id="eprCellQty" value="{editModel>RequestedQuantity}" type="Number" class="uiInput"/>
+                                    <Input id="eprCellUnit" value="{editModel>BaseUnit}" class="uiInput"/>
+                                    <Input id="eprCellPrice" value="{editModel>PurchaseRequisitionPrice}" type="Number" class="uiInput"/>
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+
+                    <HBox id="eprFooterActions" justifyContent="End" class="sapUiMediumMarginTop">
+                        <Button id="eprBtnCancel" text="Cancel" type="Transparent" press="onNavBack" class="prBtnGhost4 sapUiSmallMarginEnd"/>
+                        <Button id="eprBtnSave" text="Save Changes" icon="sap-icon://save" type="Emphasized" press="onSave" class="prCreateButton"/>
+                    </HBox>
+
+                </VBox>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

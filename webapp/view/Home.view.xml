@@ -1,0 +1,176 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    controllerName="managepr.managepr.controller.Home"
+>
+    <Page
+        id="homePage"
+        showHeader="false"
+        class="bizLandingPage"
+    >
+        <content>
+            <VBox
+                id="_IDGenVBox3"
+                class="bizBg"
+                width="100%"
+                height="100%"
+            >
+                <!--  ================= TOP NAVBAR =================  -->
+                <HBox
+                    id="_IDGenHBox"
+                    class="bizTopNav"
+                    justifyContent="SpaceBetween"
+                    alignItems="Center"
+                >
+                    <!-- Brand -->
+                    <HBox
+                        id="daqd"
+                        class="bizBrand"
+                        alignItems="Center"
+                    >
+                        <VBox
+                            id="dashLqx"
+                            class="bizLogoBox"
+                            justifyContent="Center"
+                            alignItems="Center"
+                        >
+                            <core:Icon
+                                id="qa" 
+                                src="sap-icon://cart-approval"
+                            />
+                        </VBox>
+
+                        <Text
+                            id="dashqdsTxt"
+                            text="SMART PROCUREMENT"
+                            class="bizBrandText"
+                        />
+                    </HBox>
+
+                    <!-- Menu -->
+                    <HBox
+                        id="_IDGenHBox2"
+                        class="bizMenu"
+                        alignItems="Center"
+                        wrap="Wrap"
+                    >
+                        <Link
+                            id="_IDGenLink"
+                            text="Landing"
+                            press="onGoToLanding"
+                            class="bizMenuLink"
+                        />
+                        <Link
+                            id="_IDGenLink1"
+                            text="Roles"
+                            press="onScrollToRoles"
+                            class="bizMenuLink"
+                        />
+                        <Link
+                            id="_IDGenLink2"
+                            text="Help"
+                            press="onHelp"
+                            class="bizMenuLink"
+                        />
+                    </HBox>
+
+                    <!-- Logout -->
+                    <Button
+                        id="_IDGenButton4"
+                        text="Logout"
+                        icon="sap-icon://log"
+                        press="onLogout"
+                        class="bizBtnGhost"
+                    />
+                </HBox>
+
+                <!--  ================= HERO =================  -->
+                <VBox
+                    id="_IDGenVBox5"
+                    class="bizHero"
+                    alignItems="Center"
+                    justifyContent="Center"
+                >
+                    <!-- Title + subtitle -->
+                    <VBox
+                        id="_IDGenVBox6"
+                        class="bizHeroLeft"
+                        width="100%"
+                        alignItems="Center"
+                    >
+                        <Title
+                            id="_IDGenTitle1"
+                            text="Choose your workspace"
+                            level="H1"
+                            class="bizHeroTitle1"
+                        />
+                        <Text
+                            id="_IDGenText17"
+                            text="Select your role to access the right experience: Administration, Procurement requests, or Supplier portal."
+                            class="bizHeroSubtitle"
+                        />
+                    </VBox>
+
+                    <!--  ================= QUICK ACTIONS =================  -->
+                    <VBox
+                        id="_IDGenVBox7"
+                        class="bizIllustrationCard1"
+                        width="100%"
+                        alignItems="Center"
+                    >
+                        <Title
+                            id="_IDGenTitle2"
+                            text="Quick actions"
+                            level="H3"
+                            class="bizCardTitle"
+                        />
+                        <Text
+                            id="_IDGenText21"
+                            text="Jump directly to your role dashboard."
+                            class="bizCardText"
+                        />
+
+                        <!-- ✅ Buttons under each other -->
+                        <VBox
+                            id="quickActionsBtns"
+                            class="bizQuickActionsBtns"
+                            alignItems="Center"
+                            width="100%"
+                        >
+                            <Button
+                                id="_IDGenButton5"
+                                text="Admin"
+                                icon="sap-icon://manager"
+                                type="Emphasized"
+                                press="onGoAdmin"
+                                class="bizNavCta bizNavCtaBig"
+                            />
+
+                            <Button
+                                id="_IDGenButton6"
+                                text="Customer"
+                                icon="sap-icon://employee"
+                                press="onGoCustomer"
+                                class="bizNavCta bizNavCtaBig"
+                            />
+                        </VBox>
+                    </VBox>
+                </VBox>
+
+                <!--  ================= FOOTER =================  -->
+                <VBox
+                    id="_IDGenVBox8"
+                    class="bizFooter"
+                    alignItems="Center"
+                >
+                    <Text
+                        id="_IDGenText22"
+                        text="Smart Procurement • Home"
+                        class="bizFooterText"
+                    />
+                </VBox>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

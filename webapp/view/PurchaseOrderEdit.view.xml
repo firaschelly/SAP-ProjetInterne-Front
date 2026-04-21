@@ -1,0 +1,123 @@
+<mvc:View
+    controllerName="managepr.managepr.controller.PurchaseOrderEdit"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form"
+    displayBlock="true">
+
+    <Page id="epoPage" showHeader="false" class="bizLandingPage">
+        <content>
+            <VBox id="epoBgVBox" class="bizBg fullHeight" width="100%">
+                
+                <HBox id="epoTopNav" class="bizTopNav" justifyContent="SpaceBetween" alignItems="Center">
+                              <HBox id="drand" class="bizBrand" alignItems="Center">
+  
+  <VBox id="daox" class="bizLogoBox" justifyContent="Center" alignItems="Center">
+    <core:Icon id="a" src="sap-icon://cart-approval" />
+  </VBox>
+  
+  <Text id="dsTxt" text="SMART PROCUREMENT" class="bizBrandText"/>
+
+</HBox>
+                </HBox>
+
+                <VBox id="epoContentWrapper" class="workspacesSection" busy="{editModel>/busy}">
+                    
+                    <HBox id="epoHdrTitleBox" alignItems="Center" class="sapUiSmallMarginBottom">
+                        <core:Icon id="epoHdrIcon" src="sap-icon://form" class="sapUiTinyMarginEnd" color="#0A6ED1"/>
+                        <Title id="epoHdrTitle" text="Header Details" level="H4" class="bizSectionTitle"/>
+                    </HBox>
+                    
+                    <VBox id="epoHdrPanel" class="elevatedTable sapUiMediumMarginBottom sapUiContentPadding">
+                        <form:SimpleForm id="epoHdrForm" editable="true" layout="ResponsiveGridLayout" columnsL="2" columnsM="2">
+                            <form:content>
+                                <core:Title id="epoCellsssssItemNo" text="General Information" />
+                                <Label id="epoLblType" text="Type" />
+                                <Input id="epoInpType" value="{editModel>/PurchaseOrderType}" required="true" class="uiInput"/>
+                                
+                                <Label id="epoLblSupplier" text="Supplier" />
+                                <Input id="epoInpSupplier" value="{editModel>/Supplier}" required="true" class="uiInput"/>
+
+                                <Label id="epoLblCompany" text="Company Code" />
+                                <Input id="epoInpCompany" value="{editModel>/CompanyCode}" required="true" class="uiInput"/>
+
+                                <core:Title id="eqpoCellItemNo" text="Organization &amp; Currency" />
+                                <Label id="epoLblPurchOrg" text="Purchasing Org" />
+                                <Input id="epoInpPurchOrg" value="{editModel>/PurchasingOrganization}" class="uiInput"/>
+
+                                <Label id="epoLblPurchGrp" text="Purchasing Group" />
+                                <Input id="epoInpPurchGrp" value="{editModel>/PurchasingGroup}" class="uiInput"/>
+
+                                <Label id="epoLblCurrency" text="Currency" />
+                                <Input id="epoInpCurrency" value="{editModel>/DocumentCurrency}" class="uiInput"/>
+                            </form:content>
+                        </form:SimpleForm>
+                    </VBox>
+
+                    <HBox id="epoItemsTitleBox" alignItems="Center" class="sapUiSmallMarginBottom">
+                        <core:Icon id="epoItemsIcon" src="sap-icon://cart-5" class="sapUiTinyMarginEnd" color="#0A6ED1"/>
+                        <Title id="epoItemsTitle" text="Items Overview" level="H4" class="bizSectionTitle"/>
+                    </HBox>
+
+<Table 
+    id="epoItemsTable"
+    class="elevatedTable"
+    inset="false"
+    items="{editModel>/Items}">
+    
+    <columns>
+        <Column id="epoColItem" width="4rem">
+            <Text id="epoTxtColItppem" text="Item" />
+        </Column>
+        <Column id="epoColMat" width="10rem">
+            <Text id="epoTxtColMat" text="Material"/>
+        </Column>
+        <Column id="epoColText">
+            <Text id="epoTxtColText" text="Description"/>
+        </Column>
+        <Column id="epoColQty" width="7rem">
+            <Text id="epoTxtColQty" text="Qty"/>
+        </Column>
+        <Column id="epoColUnit" width="5rem">
+            <Text id="epoTxtColUnit" text="Unit" />
+        </Column>
+        <Column id="epoColPrice" width="8rem" hAlign="End">
+            <Text id="epoTxtColPrice" text="Price"/>
+        </Column>
+        <Column id="epoColMatGrp" width="8rem">
+            <Text id="epoTxtColMatGrp" text="Group" />
+        </Column>
+    </columns>
+    
+    <items>
+        <ColumnListItem id="epoItemRow">
+            <cells>
+                <Text id="epoCellItemNo" text="{editModel>PurchaseOrderItem}" />
+                
+                <Input id="epoCellMat" value="{editModel>Material}" class="uiInput"/>
+                
+                <Input id="epoCellText" value="{editModel>PurchaseOrderItemText}" class="uiInput"/>
+                
+                <Input id="epoCellQty" value="{editModel>OrderQuantity}" type="Number" class="uiInput"/>
+                
+                <Input id="epoCellUnit" value="{editModel>PurchaseOrderQuantityUnit}" class="uiInput"/>
+
+                <Input id="epoCellPrice" value="{editModel>NetPriceAmount}" type="Number" class="uiInput"/>
+
+                <Input id="epoCellMatGrp" value="{editModel>MaterialGroup}" class="uiInput"/>
+            </cells>
+        </ColumnListItem>
+    </items>
+</Table>
+
+                    <HBox id="epoFooterActions" justifyContent="End" class="sapUiMediumMarginTop">
+                        <Button id="epoBtnCancel" text="Cancel" type="Transparent" press="onNavBack" class="sapUiSmallMarginEnd"/>
+                        <Button id="epoBtnSave" text="Save Changes" icon="sap-icon://save" type="Emphasized" press="onSave" class="prCreateButton"/>
+                    </HBox>
+
+                </VBox>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

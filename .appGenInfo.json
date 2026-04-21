@@ -1,0 +1,23 @@
+{
+  "generationParameters": {
+    "generationDate": "Tue Feb 03 2026 08:59:46 GMT+0000 (Coordinated Universal Time)",
+    "generatorPlatform": "SAP Business Application Studio",
+    "serviceType": "SAP System (ABAP On-Premise)",
+    "metadataFilename": "",
+    "serviceUrl": "https://my402136-api.s4hana.cloud.sap/sap/opu/odata/sap/ZSB_PR/",
+    "appName": "manage_pr",
+    "appTitle": " Purchasing Management",
+    "appDescription": "An SAP Fiori application.",
+    "appNamespace": "manage_pr",
+    "ui5Theme": "sap_horizon",
+    "ui5Version": "1.142.5",
+    "enableEslint": false,
+    "enableTypeScript": false,
+    "showMockDataInfo": true,
+    "generatorVersion": "1.20.2",
+    "template": "Basic V2",
+    "generatorName": "SAP Fiori Application Generator",
+    "entityRelatedConfig": [],
+    "launchText": "To launch the generated application, run the following from the generated application root folder:\n\n```\n    npm start\n```"
+  }
+}

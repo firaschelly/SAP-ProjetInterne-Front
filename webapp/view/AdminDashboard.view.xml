@@ -1,0 +1,58 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  controllerName="managepr.managepr.controller.AdminDashboard">
+
+  <Page id="adminDashboardPage" showHeader="false" class="bizLandingPage">
+    <content>
+      <VBox id="dashBgVBox" class="bizBg" width="100%" height="100%">
+
+        <HBox id="dashTopNav" class="bizTopNav" justifyContent="SpaceBetween" alignItems="Center">
+          <HBox id="dashBrand" class="bizBrand" alignItems="Center">
+  
+  <VBox id="dashLogoBox" class="bizLogoBox" justifyContent="Center" alignItems="Center">
+    <core:Icon id="aaaa" src="sap-icon://cart-approval" />
+  </VBox>
+  
+  <Text id="dashBrandTxt" text="SMART PROCUREMENT" class="bizBrandText"/>
+
+</HBox>
+          <HBox id="dashActions" alignItems="Center">
+            <Button id="btnBackToHome" text="Home" icon="sap-icon://home" press="onNavBack" type="Transparent" class="sapUiSmallMarginEnd"/>
+            <Button id="btnLogoust" text="Logout" icon="sap-icon://log" press="onLogout" class="bizBtnGhost"/>
+          </HBox>
+        </HBox>
+
+        <VBox id="dashContent" class="workspacesSection" alignItems="Center" justifyContent="Center" height="80vh">
+          
+          <Title id="dashMainTitle" text="Admin Dashboard" level="H1" class="bizHeroTitle1 sapUiMediumMarginBottom"/>
+          <Text id="dashSubTitle" text="Manage your procurement workflows and analyze data." class="bizSectionSub sapUiLargeMarginBottom"/>
+            
+            <HBox id="dashCardGrid" class="bizCardGrid" wrap="Wrap" justifyContent="Center" alignItems="Stretch">
+        
+            <VBox id="cardPR" class="bizCard1 bizCardSoftBlue clickableDashboardCard" alignItems="Center" justifyContent="Center" width="18rem" height="15rem">
+              <core:Icon id="iconPR" src="sap-icon://document" size="4rem" class="sapUiMediumMarginBottom" color="#0a6ed1" />
+              <Title id="titlePR" text="Manage Purchase Requisitions" level="H2" wrapping="true" width="100%" textAlign="Center" class="dashCardText"/>
+            </VBox>
+
+            <VBox id="cardPO" class="bizCard1 bizCardSoftGreen clickableDashboardCard sapUiMediumMarginBeginEnd" alignItems="Center" justifyContent="Center" width="18rem" height="15rem">
+              <core:Icon id="iconPO" src="sap-icon://sales-order" size="4rem" class="sapUiMediumMarginBottom" color="#107e3e"/>
+              <Title id="titlePO" text="Manage Purchase Orders" level="H3" wrapping="true" width="100%" textAlign="Center" class="dashCardText"/>
+            </VBox>
+
+            <VBox id="cardStats" class="bizCard1 bizCardSoftOrange clickableDashboardCard" alignItems="Center" justifyContent="Center" width="18rem" height="15rem">
+              <core:Icon id="iconStats" src="sap-icon://bar-chart" size="4rem" class="sapUiMediumMarginBottom" color="#e9730c"/>
+              <Title id="titleStats" text="Show Statistics" level="H3" wrapping="true" width="100%" textAlign="Center" class="dashCardText"/>
+            </VBox>
+
+          </HBox>
+        </VBox>
+
+        <VBox id="dashFooter" class="bizFooter" alignItems="Center">
+          <Text id="dashFooterTxt" text="Smart Procurement • Admin Dashboard" class="bizFooterText"/>
+        </VBox>
+
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>

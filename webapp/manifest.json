@@ -1,0 +1,229 @@
+{
+  "_version": "1.80.0",
+  "sap.app": {
+    "id": "managepr.managepr",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.20.2",
+      "toolsId": "8032e474-4df8-4325-bb3e-f37729f03eb6"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata/sap/ZSB_PR/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "poService": {
+        "uri": "/sap/opu/odata/sap/ZSB_PO/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/poService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.142.5",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.ui.layout": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "managepr.managepr.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {}
+      },
+      "POModel": {
+        "dataSource": "poService",
+        "preload": true,
+        "settings": {
+          "defaultBindingMode": "TwoWay"
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "managepr.managepr.view",
+        "async": true,
+        "viewPath": "managepr.managepr.view"
+      },
+      "routes": [
+        {
+          "name": "RouteLanding",
+          "pattern": "",
+          "target": [
+            "TargetLanding"
+          ]
+        },
+        {
+          "name": "RouteHome",
+          "pattern": "Home",
+          "target": [
+            "TargetHome"
+          ]
+        },
+        {
+          "name": "RouteAuth",
+          "pattern": "Auth",
+          "target": [
+            "TargetAuth"
+          ]
+        },
+        {
+          "name": "RouteAdminDashboard",
+          "pattern": "AdminDashboard",
+          "target": [
+            "TargetAdminDashboard"
+          ]
+        },
+        {
+          "name": "RoutePurchaseRequisitionList",
+          "pattern": "PurchaseRequisitionList",
+          "target": [
+            "TargetPurchaseRequisitionList"
+          ]
+        },
+        {
+          "name": "RoutePurchaseOrderList",
+          "pattern": "PurchaseOrderList",
+          "target": [
+            "TargetPurchaseOrderList"
+          ]
+        },
+        {
+          "name": "RoutePurchaseOrder",
+          "pattern": "PurchaseOrder",
+          "target": [
+            "TargetPurchaseOrder"
+          ]
+        },
+        {
+          "name": "RouteCreatePOFromPR",
+          "pattern": "CreatePO/fromPR/{prId}",
+          "target": [
+            "TargetPurchaseOrder"
+          ]
+        },
+        {
+          "name": "RoutePurchaseRequisition",
+          "pattern": "PurchaseRequisition",
+          "target": [
+            "TargetPurchaseRequisition"
+          ]
+        },
+        {
+          "name": "RoutePurchaseRequisitionEdit",
+          "pattern": "PurchaseRequisitionEdit/{prId}",
+          "target": [
+            "TargetPurchaseRequisitionEdit"
+          ]
+        },
+        {
+          "name": "RoutePurchaseOrderEdit",
+          "pattern": "PurchaseOrderEdit/{poId}",
+          "target": [
+            "TargetPurchaseOrderEdit"
+          ]
+        }
+      ],
+      "targets": {
+        "TargetLanding": {
+          "id": "Landing",
+          "name": "Landing"
+        },
+        "TargetHome": {
+          "id": "Home",
+          "name": "Home"
+        },
+        "TargetAuth": {
+          "id": "Auth",
+          "name": "Auth"
+        },
+        "TargetAdminDashboard": {
+          "id": "AdminDashboard",
+          "name": "AdminDashboard"
+        },
+        "TargetPurchaseRequisition": {
+          "id": "PurchaseRequisition",
+          "name": "PurchaseRequisition"
+        },
+        "TargetPurchaseRequisitionList": {
+          "id": "PurchaseRequisitionList",
+          "name": "PurchaseRequisitionList"
+        },
+        "TargetPurchaseOrder": {
+          "id": "PurchaseOrder",
+          "name": "PurchaseOrder"
+        },
+        "TargetPurchaseOrderList": {
+          "id": "PurchaseOrderList",
+          "name": "PurchaseOrderList"
+        },
+        "TargetPurchaseRequisitionEdit": {
+          "id": "PurchaseRequisitionEdit",
+          "name": "PurchaseRequisitionEdit"
+        },
+        "TargetPurchaseOrderEdit": {
+          "id": "PurchaseOrderEdit",
+          "name": "PurchaseOrderEdit"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "managepr.managepr.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

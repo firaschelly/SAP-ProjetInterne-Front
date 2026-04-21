@@ -1,0 +1,1400 @@
+
+/* =============================== */
+/* NAVBAR                          */
+/* =============================== */
+.adminNavbarContainer {
+  display: flex;
+  justify-content: center;
+}
+
+.adminNavbar {
+  gap: 20px;
+  background: #ffffff;
+  padding: 12px 20px;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+}
+
+/* Makes VBox cards clickable */
+.clickableDashboardCard {
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.clickableDashboardCard:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15) !important;
+}
+
+.clickableDashboardCard:active {
+    transform: translateY(0);
+}
+
+.adminNavButton {
+  width: 230px;
+  border-radius: 10px !important;
+}
+
+/* =============================== */
+/* HEADER (title + search/create)  */
+/* =============================== */
+.adminHeaderRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.headerLeft .titleIcon {
+  color: #0A6ED1;
+  margin-right: 8px;
+}
+
+.titleH2 {
+  font-weight: 700 !important;
+}
+
+.searchFieldDecor .sapMSFF {
+  border-radius: 8px !important;
+}
+
+.adminSearchCreate {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.adminCreateButton {
+  border-radius: 8px !important;
+  padding: 0 14px !important;
+}
+
+/* subtle pulse on primary create */
+.pulseButton {
+  box-shadow: 0 6px 18px rgba(10,110,209,0.28) !important;
+}
+
+/* =============================== */
+/* TABLE (center + elevate)        */
+/* =============================== */
+.elevatedTable {
+  border-radius: 12px;
+  overflow: hidden; /* keep rounded corners */
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  background: #fff;
+}
+
+/* Column header with icon */
+.columnHeader {
+  gap: 6px;
+}
+
+.columnHeaderIcon {
+  color: #0A6ED1;
+  opacity: 0.9;
+}
+
+/* Blue column titles */
+.columnTitleBlue {
+  color: #0A6ED1 !important;
+  font-weight: 700 !important;
+  font-size: 14px !important;
+}
+
+/* Row spacing + hover */
+.sapMListTblCell {
+  padding-top: 12px !important;
+  padding-bottom: 12px !important;
+}
+
+#adminPage .sapMListTblRow:hover {
+  background: #F8FBFF;
+}
+
+/* ID cell (avatar + identifier) */
+.idCell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.idAvatar {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.idObject .sapMObjIdentifierTitle {
+  font-weight: 700 !important;
+}
+
+/* Inline icon + text pair (e.g., plant, supplier) */
+.withIcon {
+  gap: 6px;
+}
+
+.inlineIcon {
+  color: #6b6b6b;
+}
+
+/* Status pill + Type pill */
+.statusPill .sapMObjStatusText,
+.typePill .sapMObjStatusText {
+  font-weight: 700 !important;
+}
+
+.statusPill .sapUiIcon,
+.typePill .sapUiIcon {
+  margin-right: 4px;
+}
+
+/* Actions group */
+.adminActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Ellipsis for long descriptions */
+.ellipsis {
+  display: -webkit-box;
+  -webkit-line-clamp: 2; /* wrap to 2 lines then cut */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* =============================== */
+/* DIALOGS                         */
+/* =============================== */
+.dialogHeader {
+  margin-bottom: 8px;
+}
+
+.dialogHeader .statusPill .sapMObjStatusText {
+  font-size: 0.95rem;
+}
+
+/* Form labels tone */
+.sapUiSmallMargin .sapMLabel,
+.sapUiLargeMarginBottom .sapMLabel {
+  color: #555 !important;
+}
+
+/* Enhance object-like titles in dialogs */
+.sapMOHTitle {
+  font-size: 24px !important;
+  font-weight: bold !important;
+}
+
+/* =============================== */
+/* AUTH (kept from your original)  */
+/* =============================== */
+.authPage {
+  background: linear-gradient(#2D52FF 40%, #DDE7FF 40%);
+}
+
+.authContainer {
+  width: 50%;
+  height: 75vh;
+  margin: auto;
+  margin-top: 12vh;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+  overflow: hidden;
+}
+
+.loginCard { padding: 3rem; background: white; }
+
+.authTitle {
+  text-align: center;
+  margin-bottom: 2rem;
+  color: #2D52FF;
+  font-weight: 700;
+  font-size: medium;
+}
+
+.authLabel { color: #666; font-size: 0.95rem; margin-top: 1rem; }
+
+.authInput {
+  width: 100%;
+  margin-top: 0.5rem;
+  margin-bottom: 0.7rem;
+  border-radius: 8px !important;
+  background: #F4F7FF;
+  padding: 0.5rem !important;
+}
+
+.authLoginButton {
+  margin-top: 1.5rem;
+  width: 100%;
+  border-radius: 8px !important;
+  background: #2D52FF !important;
+  color: white !important;
+}
+
+.authPasswordRow { margin-top: 1rem; }
+
+.loginIllustration {
+  padding: 3rem;
+  background: #F8FAFF;
+  border-left: 1px solid #E3E8F5;
+}
+
+.illustrationTitle {
+  color: #333;
+  margin-top: 1rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.illustrationText {
+  text-align: center;
+  width: 80%;
+  margin-top: 0.5rem;
+  color: #666;
+}
+/* =========================
+   SMART PROCUREMENT - Landing
+   Palette: dark modern + soft accents (less blue)
+   ========================= */
+
+.bizLandingPage {
+  height: 100%;
+}
+
+/* Background container */
+.bizBg {
+  min-height: 100vh;
+  padding: 22px 34px 0 34px;
+  box-sizing: border-box;
+
+background:
+  radial-gradient(1100px 650px at 20% 15%, rgba(110, 145, 255, 0.18), rgba(0,0,0,0) 55%),
+  radial-gradient(900px 600px at 80% 20%, rgba(90, 120, 220, 0.14), rgba(0,0,0,0) 60%),
+  linear-gradient(135deg, #b7c6f2 0%, #8491bc 45%, #6288d5 100%);
+}
+
+/* =========================
+   Top Navbar
+   ========================= */
+.bizTopNav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+
+  padding: 14px 18px;
+  border-radius: 18px;
+
+  background: rgba(20, 40, 120, 0.55);   /* ⬅ bleu foncé élégant */
+  border: 1px solid rgba(255, 255, 255, 0.18);
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  box-shadow:
+    0 10px 30px rgba(20, 40, 120, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+
+.bizBrand {
+  gap: 12px;
+}
+
+.bizLogoBox {
+  position: relative;
+  /* Flexbox to center the icon perfectly */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+
+  /* Modern "Smart Procurement" Blue Gradient */
+  background: linear-gradient(135deg, #0b5394 0%, #3182ce 100%);
+  
+  /* Sleek shadow matching the blue theme */
+  box-shadow:
+    0 8px 18px rgba(49, 130, 206, 0.35),
+    inset 0 2px 4px rgba(255, 255, 255, 0.4);
+    
+  margin-right: 3px; /* Spacing between the logo and the text */
+}
+
+/* Forces the SAP Icon inside the box to be white and perfectly sized */
+.bizLogoBox .sapUiIcon {
+  font-size: 1.4rem;
+  color: #ffffff !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+/* subtle inner glow */
+.bizLogoBox::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 10px;
+  background: radial-gradient(
+    circle at top left,
+    rgba(255, 255, 255, 0.45),
+    rgba(255, 255, 255, 0) 60%
+  );
+}
+
+
+.bizLogoBox1 {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+
+  background: linear-gradient(135deg, #FF5A5F, #FBB040);
+  box-shadow: 0 10px 25px rgba(255, 90, 95, 0.22);
+}
+.bizBrandText {
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 20px;
+}
+
+/* Menu links */
+.bizMenu {
+  gap: 10px;
+  text-decoration-color: #DDE7FF;
+ color: rgba(255, 255, 255, 0.78);
+}
+
+.bizMenuLink {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 14px;
+  padding: 6px 10px;
+  border-radius: 10px;
+}
+
+.bizMenuLink:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* CTA button */
+.bizNavCta {
+  border-radius: 12px;
+    font-size: 50px;
+}
+
+.bizNavCta .sapMBtnInner {
+  border-radius: 12px !important;
+  border: 0 !important;
+  width: auto;
+  background: linear-gradient(135deg, #dec1c2, #fef0d9) !important;
+  color: #101425 !important;
+  box-shadow: 0 12px 30px rgba(255, 90, 95, 0.20);
+    font-size: 20px;
+}
+
+.bizNavCta .sapMBtnIcon {
+  color: #101425 !important;
+    font-size: 30px;
+}
+
+/* =========================
+   Hero section
+   ========================= */
+.bizHero {
+  padding: 46px 4px 24px 4px;
+  gap: 24px;
+}
+
+.bizHeroLeft {
+  padding: 18px 10px;
+}
+
+.bizHeroTitle {
+  color: rgb(0, 0, 0);
+  font-weight: 800;
+  line-height: 1.05;
+  font-size: 40px;
+}
+.bizHeroTitle1 {
+  color: rgb(0, 0, 0);
+  font-weight: 800;
+  line-height: 1.05;
+  font-size: 50px;
+}
+.bizHeroSubtitle {
+  margin-top: 14px;
+  max-width: 620px;
+  color: rgb(0, 0, 0);
+  font-size: 30px;
+  line-height: 1.55;
+}
+
+/* Hero buttons */
+.bizHeroBtns {
+  margin-top: 18px;
+  gap: 12px;
+}
+
+.bizBtnGhost .sapMBtnInner {
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(0, 0, 0, 0.9) !important;
+  color: rgba(0, 0, 0, 0.944) !important;
+}
+.bizBtnGhost1 .sapMBtnInner {
+  border-radius: 12px !important;
+  background: rgba(210, 10, 10, 0.06) !important;
+  border: 1px solid rgba(23, 3, 3, 0.14) !important;
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+
+.bizBtnGhost .sapMBtnIcon {
+  color: rgba(6, 1, 1, 0.858) !important;
+}
+
+/* Mini trust row */
+.bizMiniRow {
+  margin-top: 16px;
+  gap: 12px;
+}
+
+.bizMiniItem {
+  padding: 8px 15px;
+  border-radius: 14px;
+  background: radial-gradient(1200px 700px at 15% 10%, rgb(222, 222, 248), rgba(0,0,0,0) 55%),
+              radial-gradient(900px 600px at 85% 20%, rgba(118, 125, 221, 0.14), rgba(0,0,0,0) 60%);
+          
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  gap: 8px;
+}
+
+.bizMiniIcon {
+  color: rgb(7, 0, 0);
+  font-size: 14px;
+}
+
+.bizMiniText {
+  color: rgb(0, 0, 0);
+  font-size: 13px;
+}
+
+/* Right illustration */
+.bizHeroRight {
+  padding: 18px 10px;
+}
+
+.bizIllustrationCard {
+  width: 100%;
+  max-width: 520px;
+  padding: 14px;
+  border-radius: 22px;
+
+  background: radial-gradient(1200px 700px at 15% 10%, rgba(255, 90, 95, 0.22), rgba(0,0,0,0) 55%),
+              radial-gradient(900px 600px at 85% 20%, rgba(78, 205, 196, 0.14), rgba(0,0,0,0) 60%),
+              linear-gradient(135deg, #9fb2e8 0%, #4c6bd2 40%, #062578 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+}
+.bizIllustrationCard1 {
+  width: 100%;
+  max-width: 980px;          /* ⬅ wider card */
+  min-height: 280px;         /* ⬅ makes it feel bigger vertically */
+
+  padding: 32px 36px;        /* ⬅ more breathing space */
+  margin-top: 32px;
+
+  border-radius: 28px;       /* ⬅ softer, more modern */
+  font-size: 1.05rem;
+
+  background:
+    radial-gradient(1200px 700px at 15% 10%,
+      rgba(255, 255, 255, 0.22),
+      rgba(0, 0, 0, 0) 55%),
+    radial-gradient(900px 600px at 85% 20%,
+      rgba(120, 180, 255, 0.20),
+      rgba(0, 0, 0, 0) 60%),
+    linear-gradient(135deg,
+      #dbe4ff 0%,
+      #8fa8ff 35%,
+      #3f63d6 100%);
+
+  border: 1px solid rgba(255, 255, 255, 0.25);
+
+  box-shadow:
+    0 20px 55px rgba(40, 80, 200, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+
+.bizIllustration {
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+}
+
+/* =========================
+   Wave separator
+   ========================= */
+.bizWave {
+  margin: 18px 0 6px 0;
+  height: 36px;
+  border-radius: 999px;
+
+  background: linear-gradient(90deg,
+    rgba(255, 90, 95, 0.18),
+    rgba(251, 176, 64, 0.14),
+    rgba(78, 205, 196, 0.12),
+    rgba(255, 255, 255, 0.06)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+/* =========================
+   Sections
+   ========================= */
+.bizSection {
+  padding: 42px 6px 18px 6px;
+    background: radial-gradient(1200px 700px at 15% 10%, rgba(255, 90, 95, 0.22), rgba(0,0,0,0) 55%),
+              radial-gradient(900px 600px at 85% 20%, rgba(78, 205, 196, 0.14), rgba(0,0,0,0) 60%),
+              linear-gradient(135deg, #9fb2e8 0%, #4c6bd2 40%, #062578 100%);
+ 
+}
+
+.bizSectionTitle {
+  color: rgba(255, 255, 255, 0.92);
+  font-weight: 800;
+  font-size: 30px;
+}
+
+.bizSectionSub {
+  margin-top: 6px;
+  color: rgba(255, 255, 255, 0.70);
+  font-size: 20px;
+}
+
+/* Card grid */
+.bizCardGrid {
+  margin-top: 18px;
+  gap: 16px;
+}
+
+/* Cards */
+.bizCard {
+  width: calc(25% - 12px);
+  min-width: 230px;
+
+  padding: 18px;
+  border-radius: 18px;
+
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+}
+.bizCard1 {
+  width: calc(33.333% - 16px);   /* ⬅️ au lieu de 25% */
+  min-width: 300px;             /* ⬅️ plus large */
+
+  padding: 26px;                /* ⬅️ plus d’air */
+  border-radius: 22px;          /* ⬅️ plus moderne */
+
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 18px 44px rgba(70, 120, 255, 0.18);
+}
+
+
+.bizCardIcon {
+  color: rgba(0, 0, 0, 0.9);
+  font-size: 26px;
+}
+
+.bizCardTitle {
+  margin-top: 10px;
+  color: rgb(0, 0, 0);
+  font-weight: 800;
+  font-size: 30px;
+}
+.bizCardTitle1 {
+  margin-top: 10px;
+  color: rgb(0, 0, 0);
+  font-weight: 800;
+  font-size: 40px;
+}
+
+.bizCardText1 {
+  margin-top: 6px;
+  color: rgba(0, 0, 0, 0.72);
+  line-height: 1.45;
+    font-size: 20px;
+}
+.bizCardText {
+  margin-top: 6px;
+  color: rgba(0, 0, 0, 0.72);
+  line-height: 1.45;
+      font-size: 20px;
+}
+.workspacesSection {
+  margin-top: 18px;
+  padding: 38px 18px 26px 18px;
+  border-radius: 22px;
+ max-width: 2000px;
+  background: radial-gradient(1200px 700px at 15% 10%, rgba(255, 90, 95, 0.22), rgba(0,0,0,0) 55%),
+              radial-gradient(900px 600px at 85% 20%, rgba(78, 205, 196, 0.14), rgba(0,0,0,0) 60%),
+              linear-gradient(135deg, #9fb2e8 0%, #4c6bd2 40%, #062578 100%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.18);
+}
+/* Softer workspace colors (not heavy blue) */
+.bizCardSoftBlue {
+  background: rgba(78, 205, 196, 0.10);
+  border: 1px solid rgba(78, 205, 196, 0.22);
+}
+
+.bizCardSoftGreen {
+  background: rgba(46, 204, 113, 0.10);
+  border: 1px solid rgba(46, 204, 113, 0.22);
+}
+
+.bizCardSoftOrange {
+  background: rgba(251, 176, 64, 0.10);
+  border: 1px solid rgba(251, 176, 64, 0.22);
+}
+
+/* =========================
+   Footer
+   ========================= */
+.bizFooter {
+  margin-top: 28px;
+  padding: 26px 10px 34px 10px;
+
+    background: radial-gradient(1200px 700px at 15% 10%, rgba(255, 90, 95, 0.22), rgba(0,0,0,0) 55%),
+              radial-gradient(900px 600px at 85% 20%, rgba(78, 205, 196, 0.14), rgba(0,0,0,0) 60%),
+              linear-gradient(135deg, #9fb2e8 0%, #4c6bd2 40%, #062578 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 18px 18px 0 0;
+}
+
+.bizFooterText {
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 13px;
+}
+
+/* =========================
+   Responsive adjustments
+   ========================= */
+@media (max-width: 1100px) {
+  .bizBg {
+    color: #eff0f4;
+    padding: 18px 18px 0 18px;
+        background: radial-gradient(1200px 700px at 15% 10%, rgba(255, 90, 95, 0.22), rgba(0,0,0,0) 55%),
+              radial-gradient(900px 600px at 85% 20%, rgba(78, 205, 196, 0.14), rgba(0,0,0,0) 60%),
+              linear-gradient(135deg, #9fb2e8 0%, #dadce2 40%, #7f97db 100%);
+  }
+}
+
+@media (max-width: 900px) {
+  .bizHeroLeft,
+  .bizHeroRight {
+    width: 100% !important;
+  }
+
+  .bizIllustrationCard {
+    max-width: 1000px;
+  }
+
+  .bizCard {
+    width: calc(50% - 10px);
+  }
+
+  .bizTopNav {
+    gap: 12px;
+    color: #ef670c;
+    background: #062578;
+  }
+}
+
+@media (max-width: 560px) {
+  .bizCard {
+    width: 100%;
+  }
+
+  .bizMenu {
+    display: none; /* keep navbar clean on mobile */
+    color: #f8f4f4;
+  }
+}
+
+/* ===== Workspaces section: force contrast (fix white text) ===== */
+.workspacesSection .bizSectionTitle,
+.workspacesSection .bizSectionSub,
+.workspacesSection .bizCardTitle,
+.workspacesSection .bizCardText {
+  color: #000000 !important;   /* dark text */
+}
+
+.workspacesSection .bizSectionSub,
+.workspacesSection .bizCardText {
+  opacity: 0.82 !important;
+}
+
+/* Optionnel: rendre les cards plus nettes sur fond clair */
+.workspacesSection .bizCard {
+  background: rgba(255, 255, 255, 0.75) !important;
+  border: 3px solid rgba(15, 23, 42, 0.12) !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* Si tu veux que les 3 cards "Admin/Customer/Supplier" gardent la couleur,
+   on garde ton soft color mais on augmente le contraste */
+.workspacesSection .bizCardSoftBlue,
+.workspacesSection .bizCardSoftGreen,
+.workspacesSection .bizCardSoftOrange {
+  background: rgba(255, 255, 255, 0.55) !important; /* plus clean */
+}
+/* =====================================================
+   ADMIN TOP NAVBAR – LIGHT STYLE (independent)
+   ===================================================== */
+
+.adminTopNav {
+  padding: 14px 20px;
+  margin-bottom: 18px;
+
+        background: radial-gradient(1200px 700px at 15% 10%, rgba(255, 90, 95, 0.22), rgba(0,0,0,0) 55%),
+              radial-gradient(900px 600px at 85% 20%, rgba(78, 205, 196, 0.14), rgba(0,0,0,0) 60%),
+              linear-gradient(135deg, #9fb2e8 0%, #4c6bd2 40%, #062578 100%);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+
+  display: flex;
+}
+
+/* Brand */
+.adminBrand {
+  gap: 12px;
+}
+
+.adminLogoBox {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+
+  background: linear-gradient(135deg, #4c6bd2, #9fb2e8);
+}
+
+.adminBrandText {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #0f172a;
+}
+
+/* Center title */
+.adminNavTitle {
+  color: #1e293b;
+  font-weight: 700;
+}
+
+/* Actions */
+.adminNavActions {
+  gap: 8px;
+}
+
+/* Buttons */
+.adminNavBtn .sapMBtnInner {
+  border-radius: 10px !important;
+  border: 1px solid rgba(15, 23, 42, 0.12) !important;
+  background: #a1c5f2 !important;
+  color: #0f172a !important;
+}
+
+.adminNavBtn .sapMBtnIcon {
+  color: #0f172a !important;
+}
+
+/* Logout slightly highlighted (still clean) */
+.adminLogoutBtn .sapMBtnInner {
+    background: #f6aeae !important;
+  border-color: rgba(220, 38, 38, 0.25) !important;
+  color: #b91c1c !important;
+}
+
+.adminLogoutBtn .sapMBtnIcon {
+    background: #f6aeae !important;
+  color: #b91c1c !important;
+}
+
+/* =====================================================
+   LANDING NAVBAR – MENU LINKS (WHITE TEXT)
+   ===================================================== */
+
+/* Texte du lien */
+.bizMenu .sapMLnk,
+.bizMenu .sapMLnk:visited {
+  color: #ffffff !important;
+  font-weight: 500;
+  text-decoration: none;
+  font-size: 20px;
+}
+
+/* Hover */
+.bizMenu .sapMLnk:hover {
+  color: rgba(255, 255, 255, 0.85) !important;
+  text-decoration: none;
+}
+
+/* Focus / active (accessibilité) */
+.bizMenu .sapMLnk:focus,
+.bizMenu .sapMLnk:active {
+  color: #ffffff !important;
+  outline: none;
+}
+/* ===== PR LIST page: use same Landing glass / dark background ===== */
+.bizNavTitle {
+  color: rgba(255,255,255,0.92) !important;
+  font-weight: 800 !important;
+}
+
+/* Glass search container */
+.prSearchGlass .sapMSFF {
+  border-radius: 12px !important;
+  background: rgba(255,255,255,0.08) !important;
+  border: 1px solid rgba(255,255,255,0.14) !important;
+}
+
+/* 🔹 Texte saisi */
+.prSearchGlass .sapMSFF input {
+  color: rgba(255, 255, 255, 0.95) !important;
+  font-weight: 500;
+}
+.fullHeight {
+  min-height: 100vh;
+}
+
+/* 🔹 Placeholder */
+.prSearchGlass .sapMSFF input::placeholder {
+  color: rgba(255, 255, 255, 0.65) !important;
+}
+
+/* 🔹 Icône loupe */
+.prSearchGlass .sapMSFI {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+/* 🔹 Focus (quand on clique dedans) */
+.prSearchGlass .sapMSFF:focus-within {
+  border-color: rgba(255, 255, 255, 0.35) !important;
+  background: rgba(255,255,255,0.12) !important;
+}
+
+
+/* Ghost button like landing */
+.prBtnGhost .sapMBtnInner {
+  border-radius: 12px !important;
+  background: rgba(255,255,255,0.06) !important;
+  border: 1px solid rgba(255,255,255,0.14) !important;
+  color: rgba(47, 81, 190, 0.9) !important;
+}
+.prBtnGhost3 .sapMBtnInner {
+  border-radius: 12px !important;
+  background: rgba(255,255,255,0.06) !important;
+  border: 1px solid rgba(255,255,255,0.14) !important;
+  color: rgba(47, 81, 190, 0.9) !important;
+}
+.prBtnGhost1 .sapMBtnInner {
+  border-radius: 12px !important;
+  background: rgba(255,255,255,0.06) !important;
+  border: 1px solid #bcc4f1 !important;
+  color: rgba(47, 81, 190, 0.9) !important;
+}
+.prBtnGhost1 .sapMBtnInner {
+  border-radius: 12px !important;
+  background: rgba(255,255,255,0.06) !important;
+  border: 1px solid #bcc4f1 !important;
+  color: rgba(17, 70, 174, 0.9) !important;
+}
+.prBtnGhost2 .sapMBtnInner {
+  border-radius: 12px !important;
+  background: rgba(255,255,255,0.06) !important;
+  border: 5px solid rgba(255,255,255,0.14) !important;
+  color: rgba(47, 81, 190, 0.9) !important;
+}
+
+.prBtnGhost .sapMBtnIcon {
+  color: rgba(47, 81, 190, 0.9) !important;
+}
+
+/* Card container on top of background */
+.prListCard {
+  margin-top: 18px;
+  padding: 18px;
+  border-radius: 22px;
+
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.25);
+}
+
+.prListTitle {
+  color: rgba(255,255,255,0.88) !important;
+}
+
+/* Table glass on dark background */
+.prTableGlass {
+  background: rgba(255,255,255,0.06) !important;
+  border: 1px solid rgba(255,255,255,0.12) !important;
+}
+
+.prTableGlass .sapMListTblHeaderCell,
+.prTableGlass .sapMListTblCell {
+  background: transparent !important;
+  color: rgba(255,255,255,0.88) !important;
+}
+
+.prTableGlass .sapMListTblRow:hover {
+  background: rgba(255,255,255,0.06) !important;
+}
+
+/* Keep column titles visible in dark mode */
+.prTableGlass .columnTitleBlue {
+  color: rgba(47, 81, 190, 0.9) !important;
+}
+.prTableGlass .columnHeaderIcon {
+  color: rgba(47, 81, 190, 0.9) !important;
+}
+
+/* Logout button – subtle red glass */
+.prBtnLogout .sapMBtnInner {
+  border-radius: 12px !important;
+  background: rgba(220, 38, 38, 0.18) !important;
+  border: 1px solid rgba(220, 38, 38, 0.35) !important;
+  color: #fee2e2 !important;
+}
+
+.prBtnLogout .sapMBtnIcon {
+  color: #fecaca !important;
+}
+
+.prBtnLogout:hover .sapMBtnInner {
+  background: rgba(220, 38, 38, 0.28) !important;
+}
+
+/* ===== Items Dialog styled like app ===== */
+.itemsDialogGlass .sapMDialogSection {
+  background: transparent !important;
+}
+
+.itemsDialogHeader {
+  background: rgba(255,255,255,0.06) !important;
+  border-bottom: 1px solid rgba(255,255,255,0.10) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.itemsDialogCard {
+  padding: 16px;
+  border-radius: 22px;
+
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255,255,255,0.14);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.20);
+}
+/* ===== Dialog background + glass card ===== */
+.itemsDialogGlass .sapMDialogSection {
+  background: transparent !important;
+}
+.itemsDialogGlass .sapMDialogScrollCont {
+  background: transparent !important;
+}
+.itemsDialogHeader {
+  background: rgba(255,255,255,0.08) !important;
+  border-bottom: 1px solid rgba(255,255,255,0.14) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.itemsDialogTitle {
+  color: #fff !important;
+  font-weight: 700 !important;
+}
+.itemsDialogStatus {
+  color: rgba(255,255,255,0.85) !important;
+}
+
+/* Card container like your app */
+.itemsDialogCard {
+  padding: 16px;
+  border-radius: 22px;
+  background: rgba(255,255,255,0.10);
+  border: 1px solid rgba(255,255,255,0.14);
+  box-shadow: 0 18px 45px rgba(0,0,0,0.25);
+}
+
+/* Scroll area */
+.itemsScroll {
+  border-radius: 16px;
+  background: rgba(255,255,255,0.92);
+  border: 1px solid rgba(0,0,0,0.06);
+  padding: 10px;
+}
+
+/* Table style */
+.itemsTableStyled .sapMListTblHeaderCell {
+  background: rgba(45, 90, 200, 0.08) !important;
+}
+.itemsColHeader {
+  font-weight: 700 !important;
+  color: #1a4fbf !important;
+  white-space: nowrap !important;
+}
+.itemsCellText {
+  white-space: nowrap !important;
+}
+.itemsFooterText {
+  color: rgba(255,255,255,0.85) !important;
+}
+/* ===== Items Dialog Modern ===== */
+.itemsDialogModern .sapMDialogScrollCont {
+  background: rgba(255,255,255,0.06) !important;
+}
+
+.itemsHeaderBar {
+  background: rgba(20,40,90,0.55) !important;
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+.itemsHeaderTitle {
+  color: #fff !important;
+  font-weight: 700;
+}
+
+.itemsContentBox {
+  padding: 1rem;
+}
+
+.itemsScrollV {
+  border-radius: 16px;
+}
+
+.itemsCardsWrapper {
+  padding: 0.5rem;
+  gap: 1rem;
+}
+
+.itemsCard {
+  border-radius: 18px;
+  background: rgba(255,255,255,0.92);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+  padding: 1rem;
+}
+
+.itemsCardHeader {
+  padding-bottom: 0.6rem;
+  margin-bottom: 0.6rem;
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+
+.itemsCardIcon {
+  margin-right: 0.5rem;
+}
+
+.itemsCardTitle {
+  font-weight: 800;
+}
+
+.itemsCardBadge {
+  font-weight: 700;
+}
+
+.itemsForm .sapMLabel {
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+.itemsFooterRow {
+  margin-top: 0.7rem;
+}
+
+.itemsFooterTextMuted {
+  opacity: 0.7;
+}
+/* ===== Items popup: bigger text ===== */
+.itemsLabel .sapMLabelTextWrapper,
+.itemsLabel .sapMLabelText,
+.itemsLabel {
+  font-size: 1rem !important;          /* augmente label */
+  font-weight: 600 !important;
+  opacity: 0.9;
+}
+
+.itemsValue,
+.itemsValue .sapMText,
+.itemsValue .sapMTextMaxLine,
+.itemsValue .sapMTextLineClamp {
+  font-size: 1.05rem !important;       /* augmente value */
+  line-height: 1.45rem !important;
+}
+
+/* Optionnel: titre de la card "Item xx" */
+.itemsCardTitle .sapMTitle {
+  font-size: 1.1rem !important;
+  font-weight: 700 !important;
+}
+
+/* Optionnel: badge Material (AC-001) */
+.itemsCardBadge .sapMObjStatusText {
+  font-size: 0.95rem !important;
+  font-weight: 600 !important;
+}
+/* ===============================
+   CREATE PR BUTTON (premium theme)
+   =============================== */
+
+.prCreateButton .sapMBtnInner {
+  border-radius: 12px !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+
+  /* gradient accent (same palette as template) */
+  background: linear-gradient(135deg, #fffcfc, #eddec7) !important;
+
+  color: #101425 !important;
+  font-weight: 800 !important;
+
+  box-shadow: 0 12px 28px rgba(255, 90, 95, 0.22);
+  transform: translateY(0);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.prCreateButton .sapMBtnIcon {
+  color: #101425 !important;
+}
+
+/* Hover / focus */
+.prCreateButton:hover .sapMBtnInner,
+.prCreateButton:focus .sapMBtnInner {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 34px rgba(255, 90, 95, 0.28);
+  filter: brightness(1.02);
+}
+
+/* Pressed */
+.prCreateButton:active .sapMBtnInner {
+  transform: translateY(0);
+  box-shadow: 0 10px 22px rgba(255, 90, 95, 0.22);
+}
+/* Optional: subtle glass halo around the Create button */
+.prCreateButton {
+  padding: 4px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.10);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+/* =========================
+   CREATE PR PAGE - THEME
+   ========================= */
+
+.prCardGlass{
+  border-radius: 18px;
+  padding: 18px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.22);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.prSectionIcon{
+  margin-right: 10px;
+  opacity: 0.95;
+}
+
+.prStatusSoft{
+  opacity: 0.9;
+}
+
+/* Inputs glass (header + items) */
+.prInputGlass .sapMInputBaseInner{
+  border-radius: 12px !important;
+  background: rgba(255,255,255,0.08) !important;
+  border: 1px solid rgba(255,255,255,0.16) !important;
+  color: rgba(255,255,255,0.92) !important;
+}
+
+.prInputGlass .sapMInputBaseInner::placeholder{
+  color: rgba(255,255,255,0.55) !important;
+}
+
+.prFormLabel{
+  color: rgba(255,255,255,0.80) !important;
+  font-weight: 700;
+}
+
+/* Table row subtle glass */
+.prRowGlass{
+  background: rgba(255,255,255,0.03);
+}
+
+/* Smaller inputs inside table */
+.prItemInput .sapMInputBaseInner{
+  height: 2.2rem !important;
+  font-size: 0.95rem !important;
+}
+
+/* Delete button with theme accent */
+.prDeleteBtn .sapMBtnIcon{
+  color: rgba(255,90,95,0.95) !important;
+}
+.prDeleteBtn:hover .sapMBtnIcon{
+  filter: brightness(1.08);
+}
+
+/* Create button premium (same as your list Create) */
+.prCreateButton .sapMBtnInner{
+  border-radius: 12px !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  background: linear-gradient(135deg, #f2dbdc, #f5dfbd) !important;
+  color: #101425 !important;
+  font-weight: 900 !important;
+  box-shadow: 0 12px 28px rgba(255, 90, 95, 0.22);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+.prCreateButton .sapMBtnIcon{
+  color: #101425 !important;
+}
+.prCreateButton:hover .sapMBtnInner{
+  transform: translateY(-1px);
+  box-shadow: 0 16px 34px rgba(255, 90, 95, 0.28);
+  filter: brightness(1.02);
+}
+
+/* Optional: make bottom Create a bit wider */
+.prCreateWide .sapMBtnInner{
+  padding-left: 22px !important;
+  padding-right: 22px !important;
+}
+
+/* Add-item button accent */
+.prAddItemBtn .sapMBtnInner{
+  border-radius: 12px !important;
+  background: rgba(255,255,255,0.08) !important;
+  border: 1px solid rgba(255,255,255,0.18) !important;
+  color: rgba(255,255,255,0.92) !important;
+}
+.prAddItemBtn .sapMBtnIcon{
+  color: rgba(255,255,255,0.90) !important;
+}
+/* quick actions buttons stacked */
+.bizQuickActionsBtns{
+  margin-top: 12px;
+  gap: 12px;               /* espace entre boutons */
+}
+
+/* bigger CTA buttons */
+.bizNavCtaBig{
+  width: 300px;            /* tu peux mettre 280px si tu veux + large */
+ height: 44px;
+  border-radius: 14px;
+  font-size: 5rem;
+  font-weight: 700;
+  padding: 10px 18px;
+}
+
+/* optional: bigger icon inside button */
+.bizNavCtaBig .sapMBtnIcon{
+  font-size: 1.05rem;
+}
+/* ===== TABLE TOOLBAR ===== */
+.prTableToolbar {
+  margin: 10px 0;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+}
+
+/* ===== TABLE INTERACTION ===== */
+.prInteractiveTable .sapMListTblRow {
+  transition: all 0.2s ease;
+  border-radius: 14px;
+}
+
+.prInteractiveTable .sapMListTblRow:hover {
+  background: rgba(255,255,255,0.06);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+}
+
+/* ===== ACTION BUTTONS ===== */
+.prActionsCell .sapMBtnInner {
+  border-radius: 12px !important;
+}
+
+.prActionBtn:hover {
+  background: rgba(255,255,255,0.12) !important;
+}
+
+/* ===== PR ID ===== */
+.prIdBox {
+  margin-left: 10px;
+}
+
+.prTinyHint {
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+/* ===== TYPE PILL ===== */
+.typePill {
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+
+/* ===== FILTERS ===== */
+.prSeg .sapMSegBBtn {
+  border-radius: 12px !important;
+}
+
+.prFilterLabel {
+  margin-right: 8px;
+  opacity: 0.85;
+}
+
+/* ===== HINT ===== */
+.prHintIcon {
+  opacity: 0.7;
+  margin-right: 6px;
+}
+
+.prHintText {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+/* ===== CREATE BUTTON ===== */
+.prCreateButton {
+  border-radius: 16px !important;
+  padding: 0 18px;
+}
+
+/* Specific styling for the PO list to ensure transparency and readability */
+.prTableGlass .sapMListTblHeaderCell {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
+}
+
+.prTableGlass .sapMListTblCell {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Ensure PO Number and Supplier text is bright enough */
+.idObject .sapMObjIdentifierTitle, 
+.columnTitleBlue {
+    color: #ffffff !important;
+}
+
+/* Hover effect for the glass table rows */
+.prTableGlass .sapMListTblRow:hover {
+    background: rgba(255, 255, 255, 0.12) !important;
+}

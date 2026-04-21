@@ -1,0 +1,131 @@
+<mvc:View
+  controllerName="managepr.managepr.controller.PurchaseOrder"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  displayBlock="true">
+
+  <Page id="poCreatePageMain" showHeader="false" class="bizLandingPage">
+    <content>
+      <VBox id="poCreBgVBox" class="bizBg fullHeight" width="100%">
+
+        <HBox id="poCreTopNav" class="bizTopNav" justifyContent="SpaceBetween" alignItems="Center">
+                    <HBox id="Brand" class="bizBrand" alignItems="Center">
+  
+  <VBox id="dgoBox" class="bizLogoBox" justifyContent="Center" alignItems="Center">
+    <core:Icon id="aaqxaa" src="sap-icon://cart-approval" />
+  </VBox>
+  
+  <Text id="dashBrandsxTxt" text="SMART PROCUREMENT" class="bizBrandText"/>
+
+</HBox>
+          <Title id="poCreNavTitle" text="Create Purchase Order" level="H3" class="bizNavTitle"/>
+          <HBox id="poCreNavActions" alignItems="Center">
+            <Button id="poCreBtnBack" icon="sap-icon://nav-back" text="Back" press="onBackToList"/>
+          </HBox>
+        </HBox>
+
+        <VBox id="poCreContentWrapper" class="workspacesSection">
+          <Panel id="poCreHeaderPanel" expandable="false" class="uiPanelGlass">
+            <headerToolbar>
+              <Toolbar id="poCreHeaderToolbar">
+                <Title id="poCreHeaderTitle" text="General Information" level="H4"/>
+              </Toolbar>
+            </headerToolbar>
+            <content>
+              <VBox id="poCreHeaderFields" class="sapUiSmallMargin">
+                <HBox id="poHdrRow1" class="sapUiSmallMarginBottom">
+                  <VBox id="poVBoxType" width="30%" class="sapUiMediumMarginEnd">
+                    <Label id="poCreTypeLabel" text="PO Type"/>
+                    <Select id="poCreTypeSelect" selectedKey="{poModel>/PurchaseOrderType}" width="100%" class="uiInput">
+                      <items>
+                        <core:Item id="poItmTypeNB" key="NB" text="NB - Standard"/>
+                      </items>
+                    </Select>
+                  </VBox>
+                  <VBox id="poVBoxSupplier" width="30%" class="sapUiMediumMarginEnd">
+                    <Label id="poCreSupplierLabel" text="Supplier"/>
+                    <Input id="poCreSupplierInput" value="{poModel>/Supplier}" class="uiInput"/>
+                  </VBox>
+                  <VBox id="poVBoxCC" width="30%">
+                    <Label id="poCreCCLabel" text="Company Code"/>
+                    <Input id="poCreCCInput" value="{poModel>/CompanyCode}" class="uiInput"/>
+                  </VBox>
+                </HBox>
+
+                <HBox id="poHdrRow2">
+                  <VBox id="poVBoxOrg" width="30%" class="sapUiMediumMarginEnd">
+                    <Label id="poCreOrgLabel" text="Purchasing Organization"/>
+                    <Input id="poCreOrgInput" value="{poModel>/PurchasingOrganization}" class="uiInput"/>
+                  </VBox>
+                  <VBox id="poVBoxGrp" width="30%" class="sapUiMediumMarginEnd">
+                    <Label id="poCreGrpLabel" text="Purchasing Group"/>
+                    <Input id="poCreGrpInput" value="{poModel>/PurchasingGroup}" class="uiInput"/>
+                  </VBox>
+                  <VBox id="poVBoxCurr" width="30%">
+                    <Label id="poCreCurrLabel" text="Currency"/>
+                    <Select id="poCreCurrSelect" selectedKey="{poModel>/DocumentCurrency}" width="100%" class="uiInput">
+                      <items>
+                        <core:Item id="poCurrHdrEUR" key="EUR" text="EUR"/>
+                        <core:Item id="poCurrHdrUSD" key="USD" text="USD"/>
+                      </items>
+                    </Select>
+                  </VBox>
+                </HBox>
+              </VBox>
+            </content>
+          </Panel>
+
+          <Panel id="poCreItemsPanel" expandable="false" class="uiPanelGlass sapUiSmallMarginTop">
+            <headerToolbar>
+              <Toolbar id="poCreItemsToolbar">
+                <Title id="poCreItemsTitle" text="Items" level="H4"/>
+                <ToolbarSpacer id="poCreItemsSpacer"/>
+                <Button id="poCreBtnAddItem" text="Add Item" icon="sap-icon://add" press="onAddItem" class="prBtnGhost"/>
+              </Toolbar>
+            </headerToolbar>
+            <content>
+              <Table id="poCreItemsTable" items="{poModel>/Items}" inset="false" class="elevatedTable">
+                <columns>
+                  <Column id="poColMaterial"><Text id="poTxtColMat" text="Material"/></Column>
+                  <Column id="poColText"><Text id="poTxtColText" text="Description"/></Column>
+                  <Column id="poColPlant"><Text id="poTxtColPlant" text="Plant"/></Column>
+                  <Column id="poColQty"><Text id="poTxtColQty" text="Qty"/></Column>
+                  <Column id="poColUnit"><Text id="poTxtColUnit" text="Unit"/></Column>
+                  <Column id="poColPrice"><Text id="poTxtColPrice" text="Net Price"/></Column>
+                  <Column id="poColNetQty"><Text id="poTxtColNetQty" text="/Per"/></Column>
+                  <Column id="poColMatGrp"><Text id="poTxtColMatGrp" text="Mat. Grp"/></Column>
+                  <Column id="poColDelete" width="3rem"/>
+                </columns>
+                <items>
+                  <ColumnListItem id="poCreItemRow">
+                    <cells>
+                      <Input id="poInpMat" value="{poModel>Material}" class="uiInput"/>
+                      <Input id="poInpDesc" value="{poModel>PurchaseOrderItemText}" class="uiInput"/>
+                      <Input id="poInpPlant" value="{poModel>Plant}" class="uiInput"/>
+                      <Input id="poInpQty" value="{poModel>OrderQuantity}" type="Number" class="uiInput"/>
+                      <Input id="poInpUnit" value="{poModel>PurchaseOrderQuantityUnit}" class="uiInput"/>
+                      <Input id="poInpPrice" value="{poModel>NetPriceAmount}" type="Number" class="uiInput"/>
+                      <Input id="poInpPriceQty" value="{poModel>NetPriceQuantity}" type="Number" class="uiInput"/>
+                      <Input id="poInpMatGrp" value="{poModel>MaterialGroup}" class="uiInput"/>
+                      <Button id="poBtnDeleteRow" icon="sap-icon://delete" type="Transparent" press="onDeleteItem"/>
+                    </cells>
+                  </ColumnListItem>
+                </items>
+              </Table>
+            </content>
+          </Panel>
+
+          <HBox id="epoFosoterActions" justifyContent="End" class="sapUiMediumMarginTop">
+              <Button id="epoBtnCanscel" text="Cancel" type="Transparent" press="onNavBack" class="sapUiSmallMarginEnd"/>
+               <Button id="epoBtnSasve" text="Create Purchase Order" icon="sap-icon://accept" type="Emphasized" press="onCreatePO" class="prCreateButton"/>
+          </HBox>
+        </VBox>
+
+        <VBox id="poCreFinalFooter" class="bizFooter" alignItems="Center">
+          <Text id="poCreFooterText" text="Smart Procurement • Purchase Order Management" class="bizFooterText"/>
+        </VBox>
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>

@@ -1,0 +1,117 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:core="sap.ui.core" controllerName="managepr.managepr.controller.Landing">
+<Page id="landingPage" showHeader="false" class="bizLandingPage">
+<content>
+<!--  Background  -->
+<VBox id="_IDGenVBox2" class="bizBg" width="100%" >
+<!--  Top Navbar  -->
+<HBox id="_IDGenHBox8" class="bizTopNav" justifyContent="SpaceBetween" alignItems="Center">
+<!--  Brand  -->
+          <HBox id="dxrand" class="bizBrand" alignItems="Center">
+  
+  <VBox id="dashLSogoBxox" class="bizLogoBox" justifyContent="Center" alignItems="Center">
+    <core:Icon id="aaqaxxxa" src="sap-icon://cart-approval" />
+  </VBox>
+  
+  <Text id="dashBrandsxxTxt" text="SMART PROCUREMENT" class="bizBrandText"/>
+
+</HBox>
+<!--  Menu  -->
+<HBox id="_IDGenHBox10" class="bizMenu" alignItems="Center" wrap="Wrap">
+<Link id="_IDGenLink3" text="Home" press="onScrollTop" class="bizMenuLink"/>
+<Link id="_IDGenLink4" text="About" press="onScrollToAbout" class="bizMenuLink"/>
+<Link id="_IDGenLink5" text="Features" press="onScrollToFeatures" class="bizMenuLink"/>
+<Link id="_IDGenLink6" text="Workspaces" press="onScrollToWorkspaces" class="bizMenuLink"/>
+<Link id="_IDGenLink7" text="Contact" press="onScrollToContact" class="bizMenuLink"/>
+</HBox>
+<!--  CTA  -->
+<Button id="_IDGenButton8" text="Get Started" type="Emphasized" icon="sap-icon://log" press="onGoToLogin" class="bizNavCta"/>
+</HBox>
+<!--  HERO (left text, right image)  -->
+<HBox id="_IDGenHBox11" class="bizHero" justifyContent="SpaceBetween" alignItems="Center" wrap="Wrap">
+<!--  Left  -->
+<VBox id="_IDGenVBox10" class="bizHeroLeft" width="52%">
+<Title id="_IDGenTitle4" text="Purchase Requisitions and Purchase Orders " level="H1" class="bizHeroTitle"/>
+<!-- Title id="_IDGenTitle5" text=" Purchase Orders" level="H1" class="bizHeroTitle"/-->
+<Text id="_IDGenText24" text="A clean, modern UI5 experience to create, track and approve PR/PO workflows with role-based access for Admin, Customer and Supplier."  class="bizHeroSubtitle"/>
+<HBox id="_IDGenHBox12" class="bizHeroBtns" alignItems="Center" wrap="Wrap">
+<Button id="_IDGenButton9" text="More info" type="Transparent" icon="sap-icon://hint" press="onScrollToFeatures" class="bizBtnGhost"/>
+</HBox>
+<!--  small trust line  -->
+<HBox id="_IDGenHBox13" class="bizMiniRow" alignItems="Center" wrap="Wrap">
+<HBox id="_IDGenHBox14" class="bizMiniItem" alignItems="Center">
+<core:Icon id="_IDGenIcon3" src="sap-icon://accept" class="bizMiniIcon"/>
+<Text id="_IDGenText25" text="Fast approvals" class="bizMiniText"/>
+</HBox>
+<HBox id="_IDGenHBox15" class="bizMiniItem" alignItems="Center">
+<core:Icon id="_IDGenIcon4" src="sap-icon://locked" class="bizMiniIcon"/>
+<Text id="_IDGenText26" text="Role-based access" class="bizMiniText"/>
+</HBox>
+<HBox id="_IDGenHBox16" class="bizMiniItem" alignItems="Center">
+<core:Icon id="_IDGenIcon5" src="sap-icon://inspect" class="bizMiniIcon"/>
+<Text id="_IDGenText27" text="Full traceability" class="bizMiniText"/>
+</HBox>
+</HBox>
+</VBox>
+<!--  Right  -->
+<VBox id="_IDGenVBox11" class="bizHeroRight" width="44%" alignItems="Center">
+<VBox id="_IDGenVBox12" class="bizIllustrationCard">
+<Image id="_IDGenImage" src="img/Landing_Pic.png" class="bizIllustration"/>
+</VBox>
+</VBox>
+</HBox>
+<!--  Wave separator  -->
+
+<!--  SECTION: Features  -->
+<VBox id="featuresSection" class="workspacesSection">
+<Title id="_IDGenTitle6" text="What you can do" level="H2" class="bizSectionTitle"/>
+<Text id="_IDGenText28" text="Everything you need for a clean procurement workflow." class="bizSectionSub"/>
+<HBox id="_IDGenHBox17" class="bizCardGrid" wrap="Wrap" justifyContent="SpaceBetween">
+<VBox id="_IDGenVBox14" class="bizCard">
+<core:Icon id="_IDGenIcon6" src="sap-icon://cart" class="bizCardIcon"/>
+<Title id="_IDGenTitle7" text="Smart Procurement" level="H3" class="bizCardTitle"/>
+<Text id="_IDGenText29" text="Centralized PR/PO management with clean lists." class="bizCardText"/>
+</VBox>
+<VBox id="_IDGenVBox15" class="bizCard">
+<core:Icon id="_IDGenIcon7" src="sap-icon://approvals" class="bizCardIcon"/>
+<Title id="_IDGenTitle8" text="Approvals" level="H3" class="bizCardTitle"/>
+<Text id="_IDGenText30" text="Approve or reject in one click with status updates." class="bizCardText"/>
+</VBox>
+<VBox id="_IDGenVBox16" class="bizCard">
+<core:Icon id="_IDGenIcon8" src="sap-icon://group" class="bizCardIcon"/>
+<Title id="_IDGenTitle9" text="Workspaces" level="H3" class="bizCardTitle"/>
+<Text id="_IDGenText31" text="Admin / Customer / Supplier screens for each role." class="bizCardText"/>
+</VBox>
+<VBox id="_IDGenVBox17" class="bizCard">
+<core:Icon id="_IDGenIcon9" src="sap-icon://inspect" class="bizCardIcon"/>
+<Title id="_IDGenTitle10" text="Traceability" level="H3" class="bizCardTitle"/>
+<Text id="_IDGenText32" text="Track lifecycle and decisions in real time." class="bizCardText"/>
+</VBox>
+</HBox>
+</VBox>
+<!--  SECTION: Workspaces  -->
+<VBox id="workspacesSection" class="workspacesSection">
+<Title id="_IDGenTitle11" text="Workspaces" level="H2" class="bizSectionTitle"/>
+<Text id="_IDGenText33" text="Choose the right experience depending on your role." class="bizSectionSub"/>
+<HBox id="_IDGenHBox18" class="bizCardGrid" wrap="Wrap" justifyContent="SpaceBetween">
+<VBox id="_IDGenVBox18" class="bizCard1 bizCardSoftBlue">
+<Title id="_IDGenTitle12" text="Admin" level="H3" class="bizCardTitle1"/>
+<Text id="_IDGenText34" text="Full access to PR and PO management." class="bizCardText1"/>
+</VBox>
+<VBox id="_IDGenVBox19" class="bizCard1 bizCardSoftGreen">
+<Title id="_IDGenTitle13" text="Customer" level="H3" class="bizCardTitle1"/>
+<Text id="_IDGenText35" text="Create and track Purchase Requisitions and Orders." class="bizCardText1"/>
+</VBox>
+<VBox id="_IDGenVBox20" class="bizCard1 bizCardSoftOrange">
+<Title id="_IDGenTitle14" text="Supplier" level="H3" class="bizCardTitle1"/>
+<Text id="_IDGenText36" text="Consult Purchase Orders and respond (accept/refuse)." class="bizCardText1"/>
+</VBox>
+</HBox>
+</VBox>
+<!--  Footer  -->
+<VBox id="contactSection" class="bizFooter" alignItems="Center">
+<Text id="_IDGenText37" text="Smart Procurement • UI5 Demo" class="bizFooterText"/>
+</VBox>
+</VBox>
+</content>
+</Page>
+</mvc:View>

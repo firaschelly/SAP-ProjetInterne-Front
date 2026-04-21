@@ -1,0 +1,210 @@
+<mvc:View
+  controllerName="managepr.managepr.controller.PurchaseOrderList"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  displayBlock="true">
+
+  <Page id="poListPage" showHeader="false" class="bizLandingPage">
+    <content>
+      <VBox id="poBgVBox" class="bizBg fullHeight" width="100%">
+
+        <HBox id="poTopNav" class="bizTopNav" justifyContent="SpaceBetween" alignItems="Center">
+                    <HBox id="daand" class="bizBrand" alignItems="Center">
+  
+  <VBox id="daBox" class="bizLogoBox" justifyContent="Center" alignItems="Center">
+    <core:Icon id="aaa" src="sap-icon://cart-approval" />
+  </VBox>
+  
+  <Text id="dashBrTxt" text="SMART PROCUREMENT" class="bizBrandText"/>
+
+</HBox>
+
+          <Title id="poPageTitle" text="Purchase Orders" level="H3" class="bizNavTitle"/>
+
+          <HBox id="poNavActions" class="adminNavActions" alignItems="Center">
+            <SearchField
+              id="poSearchField"
+              width="20rem"
+              search="onSearch"
+              placeholder="Search by PO / Supplier / Type"
+              class="prSearchGlass"/>
+
+            <Button
+              id="poBtnRefresh"
+              icon="sap-icon://refresh"
+              text="Refresh"
+              press="onRefresh"
+              />
+
+            <Button
+              id="poBtnLogout"
+              icon="sap-icon://log"
+              text="Logout"
+              press="onLogout"
+              class="prBtnLogout"/>
+          </HBox>
+        </HBox>
+
+        <VBox id="poContentCard" class="workspacesSection">
+
+          <HBox id="poHdrRow" justifyContent="SpaceBetween" alignItems="Center" class="sapUiSmallMarginBottom">
+            <Title
+              id="poTotalTitle"
+              text="Total: {listModel>/total}"
+              level="H4"
+              class="bizSectionTitle"/>
+
+            <Button
+              id="btnCreatePO"
+              text="Create PO"
+              icon="sap-icon://add"
+              type="Emphasized"
+              press="onCreatePO"
+              class="prCreateButton"/>
+          </HBox>
+
+          <BusyIndicator id="poBusyInd" visible="{= ${listModel>/busy} }" class="sapUiSmallMarginBottom"/>
+
+          <Table
+            id="poTable"
+            class="elevatedTable prTableGlass"
+            inset="false"
+            items="{listModel>/items}">
+
+            <columns>
+              <Column id="colPOId">
+                <HBox id="hdrPO" class="columnHeader" alignItems="Center">
+                  <core:Icon id="icoPO" src="sap-icon://shipping-status" class="columnHeaderIcon"/>
+                  <Text id="txtPO" text="PO Number" class="columnTitleBlue"/>
+                </HBox>
+              </Column>
+
+              <Column id="colPOType">
+                <HBox id="hdrType" class="columnHeader" alignItems="Center">
+                  <core:Icon id="icoType" src="sap-icon://tag" class="columnHeaderIcon"/>
+                  <Text id="txtType" text="Type" class="columnTitleBlue"/>
+                </HBox>
+              </Column>
+
+              <Column id="colPOSupplier" width="25rem">
+                <HBox id="hdrSupp" class="columnHeader" alignItems="Center">
+                  <core:Icon id="icoSupp" src="sap-icon://supplier" class="columnHeaderIcon"/>
+                  <Text id="txtSupp" text="Supplier" class="columnTitleBlue"/>
+                </HBox>
+              </Column>
+
+              <Column id="colPOCC">
+                <HBox id="hdrCC" class="columnHeader" alignItems="Center">
+                  <core:Icon id="icoCC" src="sap-icon://building" class="columnHeaderIcon"/>
+                  <Text id="txtCC" text="Company" class="columnTitleBlue"/>
+                </HBox>
+              </Column>
+
+              <Column id="colPOActions" hAlign="End" width="12rem">
+                <Text id="txtActions" text="Actions" class="columnTitleBlue"/>
+              </Column>
+            </columns>
+
+            <items>
+              <ColumnListItem id="poListItemRow">
+                <cells>
+                  <HBox id="cellPO" class="idCell" alignItems="Center">
+                    <Avatar id="avPO" displaySize="S" initials="PO" class="idAvatar"/>
+                    <ObjectIdentifier id="objIdPO" title="{listModel>PurchaseOrder}" class="idObject"/>
+                  </HBox>
+
+                  <ObjectStatus id="statPOType"
+                    text="{listModel>PurchaseOrderType}"
+                    state="Information"
+                    icon="sap-icon://tag"
+                    class="typePill"/>
+
+                  <Text id="txtSupplierVal" text="{listModel>Supplier}" class="ellipsis"/>
+                  
+                  <Text id="txtCCVal" text="{listModel>CompanyCode}"/>
+
+                  <HBox id="hboxx" justifyContent="End" alignItems="Center">
+                    <Button id="btnViewPO"
+                      text="View"
+                      icon="sap-icon://inspect"
+                      type="Transparent"
+                      press="onOpenItems"
+                      class="sapUiTinyMarginEnd"/>
+
+                    <Button id="btnEditPO"
+                      text="Edit"
+                      icon="sap-icon://edit"
+                      type="Emphasized"
+                      press="onEditPO"
+                      class="prCreateButton"/>
+                  </HBox>
+                </cells>
+              </ColumnListItem>
+            </items>
+          </Table>
+
+          <HBox id="poPager" justifyContent="Center" alignItems="Center" class="sapUiMediumMarginTop">
+            <Button id="poPrevBtn"
+              text="Previous"
+              icon="sap-icon://navigation-left-arrow"
+              press="onPrevPage"
+              enabled="{= ${listModel>/page} > 1 }"
+        />
+
+            <Text id="poPageInfo"
+              text="Page {listModel>/page} / {listModel>/totalPages}"
+              class="bizFooterText"
+              width="10rem"
+              textAlign="Center"/>
+
+            <Button id="poNextBtn"
+              text="Next"
+              icon="sap-icon://navigation-right-arrow"
+              press="onNextPage"
+              enabled="{= ${listModel>/page} &lt; ${listModel>/totalPages} }"
+/>
+          </HBox>
+        </VBox>
+
+        <VBox id="poFooter" class="bizFooter" alignItems="Center">
+          <Text id="poFooterTxt" text="Smart Procurement Application • Projet Interne" class="bizFooterText"/>
+        </VBox>
+
+        <Dialog
+          id="poItemsDialog"
+          draggable="true"
+          resizable="true"
+          contentWidth="60rem"
+          contentHeight="35rem"
+          class="itemsDialogModern">
+          <customHeader>
+            <Toolbar id="poDlgTb" class="itemsHeaderBar">
+              <Title id="poDlgTitle" text="PO Items: {itemsModel>/poId}" level="H4" class="itemsHeaderTitle"/>
+              <ToolbarSpacer id="poDlgSpacer"/>
+              <ObjectStatus id="poDlgStatus"
+                text="{= ${itemsModel>/busy} ? 'Loading...' : '' }"
+                state="Information"
+                class="itemsHeaderStatus"/>
+            </Toolbar>
+          </customHeader>
+          <content>
+            <VBox id="poDlgContent" class="itemsContentBox">
+              <BusyIndicator id="poDlgBusy" visible="{itemsModel>/busy}" class="sapUiSmallMarginBottom"/>
+              <ScrollContainer
+                id="poItemsScroll"
+                width="100%"
+                height="26rem"
+                vertical="true"
+                horizontal="false"/>
+            </VBox>
+          </content>
+          <endButton>
+            <Button id="poDlgClose" text="Close" press="onCloseItemsDialog" class="prBtnGhost4"/>
+          </endButton>
+        </Dialog>
+
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>

@@ -1,0 +1,104 @@
+<mvc:View
+  controllerName="managepr.managepr.controller.Auth"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  displayBlock="true">
+
+  <Page
+    id="authPage"
+    showHeader="false"
+    class="authPage bizBg">
+
+    <content>
+
+      <HBox id="_IDGenHBox20"
+        class="authContainer"
+        justifyContent="Center"
+        alignItems="Center">
+
+        <!-- ================= LEFT SIDE : LOGIN FORM ================= -->
+        <VBox id="_IDGenVBox21"
+          class="loginCard authCardThemed"
+          width="50%"
+          justifyContent="Center"
+          alignItems="Center">
+
+          <VBox id="_IDGenVBox22" width="70%">
+
+            <Title id="_IDGenTitle3"
+              text="Login"
+              level="H1"
+              class="authTitle authTitleThemed"/>
+
+            <Label id="_IDGenLabel2"
+              text="Username or email"
+              class="authLabel"/>
+
+            <Input id="_IDGenInput12"
+              value="{local>/login}"
+              placeholder="Enter your login"
+              class="authInput authInputThemed"/>
+
+            <HBox id="_IDGenHBox21"
+              justifyContent="SpaceBetween"
+              alignItems="Center"
+              class="authPasswordRow">
+
+              <Label id="_IDGenLabel3"
+                text="Password"
+                class="authLabel"/>
+
+              <Link id="_IDGenLink8"
+                text="Forgot password ?"
+                press="onForgotPassword"/>
+            </HBox>
+
+            <Input id="_IDGenInput13"
+              value="{local>/password}"
+              type="Password"
+              placeholder="Enter password"
+              class="authInput authInputThemed"/>
+
+            <HBox id="_IDGenHBox22"
+              alignItems="Center"
+              class="sapUiSmallMarginTop">
+
+              <CheckBox id="_IDGenCheckBox" text="Remember me"/>
+            </HBox>
+
+            <Button id="_IDGenButton3"
+              text="Login"
+              type="Emphasized"
+              press="onLogin"
+              class="authLoginButton authLoginButtonThemed"/>
+
+          </VBox>
+        </VBox>
+
+        <!-- ================= RIGHT SIDE : ILLUSTRATION ================= -->
+        <VBox id="_IDGenVBox23"
+          class="loginIllustration authIllustrationThemed"
+          width="50%"
+          justifyContent="Center"
+          alignItems="Center">
+
+          <Image id="_IDGenImage1"
+            src="img/login.png"
+            width="70%"/>
+
+          <Title id="_IDGenTitle15"
+            text="Welcome Back"
+            level="H2"
+            class="illustrationTitle"/>
+
+          <Text id="_IDGenText39"
+            text="Access your Smart Procurement workspace"
+            class="illustrationText"/>
+        </VBox>
+
+      </HBox>
+
+    </content>
+  </Page>
+</mvc:View>
