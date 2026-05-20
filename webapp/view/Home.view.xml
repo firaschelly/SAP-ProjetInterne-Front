@@ -47,42 +47,6 @@
                             class="bizBrandText"
                         />
                     </HBox>
-
-                    <!-- Menu -->
-                    <HBox
-                        id="_IDGenHBox2"
-                        class="bizMenu"
-                        alignItems="Center"
-                        wrap="Wrap"
-                    >
-                        <Link
-                            id="_IDGenLink"
-                            text="Landing"
-                            press="onGoToLanding"
-                            class="bizMenuLink"
-                        />
-                        <Link
-                            id="_IDGenLink1"
-                            text="Roles"
-                            press="onScrollToRoles"
-                            class="bizMenuLink"
-                        />
-                        <Link
-                            id="_IDGenLink2"
-                            text="Help"
-                            press="onHelp"
-                            class="bizMenuLink"
-                        />
-                    </HBox>
-
-                    <!-- Logout -->
-                    <Button
-                        id="_IDGenButton4"
-                        text="Logout"
-                        icon="sap-icon://log"
-                        press="onLogout"
-                        class="bizBtnGhost"
-                    />
                 </HBox>
 
                 <!--  ================= HERO =================  -->

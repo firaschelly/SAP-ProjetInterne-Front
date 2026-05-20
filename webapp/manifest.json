@@ -127,10 +127,31 @@
           ]
         },
         {
+          "name": "RouteStatistics",
+          "pattern": "Statistics",
+          "target": [
+            "TargetStatistics"
+          ]
+        },
+        {
+          "name": "RouteCustomerDashboard",
+          "pattern": "CustomerDashboard",
+          "target": [
+            "TargetCustomerDashboard"
+          ]
+        },
+        {
           "name": "RoutePurchaseRequisitionList",
           "pattern": "PurchaseRequisitionList",
           "target": [
             "TargetPurchaseRequisitionList"
+          ]
+        },
+        {
+          "name": "RoutePurchaseRequisitionListC",
+          "pattern": "PurchaseRequisitionListC",
+          "target": [
+            "TargetPurchaseRequisitionListC"
           ]
         },
         {
@@ -193,6 +214,10 @@
           "id": "AdminDashboard",
           "name": "AdminDashboard"
         },
+         "TargetCustomerDashboard": {
+          "id": "CustomerDashboard",
+          "name": "CustomerDashboard"
+        },
         "TargetPurchaseRequisition": {
           "id": "PurchaseRequisition",
           "name": "PurchaseRequisition"
@@ -200,6 +225,10 @@
         "TargetPurchaseRequisitionList": {
           "id": "PurchaseRequisitionList",
           "name": "PurchaseRequisitionList"
+        },
+         "TargetPurchaseRequisitionListC": {
+          "id": "PurchaseRequisitionListC",
+          "name": "PurchaseRequisitionListC"
         },
         "TargetPurchaseOrder": {
           "id": "PurchaseOrder",
@@ -212,6 +241,10 @@
         "TargetPurchaseRequisitionEdit": {
           "id": "PurchaseRequisitionEdit",
           "name": "PurchaseRequisitionEdit"
+        },
+        "TargetStatistics": {
+          "id": "Statistics",
+          "name": "Statistics"
         },
         "TargetPurchaseOrderEdit": {
           "id": "PurchaseOrderEdit",

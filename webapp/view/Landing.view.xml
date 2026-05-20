@@ -6,7 +6,7 @@
 <!--  Top Navbar  -->
 <HBox id="_IDGenHBox8" class="bizTopNav" justifyContent="SpaceBetween" alignItems="Center">
 <!--  Brand  -->
-          <HBox id="dxrand" class="bizBrand" alignItems="Center">
+  <HBox id="dxrand" class="bizBrand" alignItems="Center">
   
   <VBox id="dashLSogoBxox" class="bizLogoBox" justifyContent="Center" alignItems="Center">
     <core:Icon id="aaqaxxxa" src="sap-icon://cart-approval" />
@@ -14,14 +14,6 @@
   
   <Text id="dashBrandsxxTxt" text="SMART PROCUREMENT" class="bizBrandText"/>
 
-</HBox>
-<!--  Menu  -->
-<HBox id="_IDGenHBox10" class="bizMenu" alignItems="Center" wrap="Wrap">
-<Link id="_IDGenLink3" text="Home" press="onScrollTop" class="bizMenuLink"/>
-<Link id="_IDGenLink4" text="About" press="onScrollToAbout" class="bizMenuLink"/>
-<Link id="_IDGenLink5" text="Features" press="onScrollToFeatures" class="bizMenuLink"/>
-<Link id="_IDGenLink6" text="Workspaces" press="onScrollToWorkspaces" class="bizMenuLink"/>
-<Link id="_IDGenLink7" text="Contact" press="onScrollToContact" class="bizMenuLink"/>
 </HBox>
 <!--  CTA  -->
 <Button id="_IDGenButton8" text="Get Started" type="Emphasized" icon="sap-icon://log" press="onGoToLogin" class="bizNavCta"/>
@@ -109,7 +101,7 @@
 </VBox>
 <!--  Footer  -->
 <VBox id="contactSection" class="bizFooter" alignItems="Center">
-<Text id="_IDGenText37" text="Smart Procurement • UI5 Demo" class="bizFooterText"/>
+<Text id="_IDGenText37" text="Smart Procurement" class="bizFooterText"/>
 </VBox>
 </VBox>
 </content>

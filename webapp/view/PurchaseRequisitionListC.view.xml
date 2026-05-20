@@ -1,0 +1,199 @@
+<mvc:View
+  controllerName="managepr.managepr.controller.PurchaseRequisitionListC"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  displayBlock="true">
+
+  <Page id="prLisqtPage" showHeader="false" class="bizLandingPage">
+    <content>
+
+      <VBox id="bgVBdox" class="bizBg fullHeight" width="100%">
+
+        <HBox id="tospNav" class="bizTopNav" justifyContent="SpaceBetween" alignItems="Center">
+          <HBox id="dashsqsBrand" class="bizBrand" alignItems="Center">
+  
+  <VBox id="dashLSogosBox" class="bizLogoBox" justifyContent="Center" alignItems="Center">
+    <core:Icon id="aasqaa" src="sap-icon://cart-approval" />
+  </VBox>
+  
+  <Text id="dashBrandssTxt" text="SMART PROCUREMENT" class="bizBrandText"/>
+
+</HBox>
+
+          <Title id="pageTistle" text="Purchase Requisitions" level="H3" class="bizNavTitle"/>
+
+          <HBox id="actisons" class="adminNavActions" alignItems="Center">
+            <SearchField
+              id="searcsh"
+              width="20rem"
+              search="onSearch"
+              placeholder="Search by ID / Description / Type"
+              class="prSearchGlass"/>
+
+            <Button
+              id="btnRefressh"
+              icon="sap-icon://refresh"
+              text="Refresh"
+              press="onRefresh"
+              />
+
+            <Button
+              id="btnLosgout"
+              icon="sap-icon://log"
+              text="Logout"
+              press="onLogout"
+              class="prBtnLogout"/>
+          </HBox>
+        </HBox>
+
+        <VBox id="contentsCard" class="workspacesSection">
+
+          <HBox id="hsdr" justifyContent="SpaceBetween" alignItems="Center" class="sapUiSmallMarginBottom">
+            <Title
+              id="totalsTitle"
+              text="Total: {listModel>/total}"
+              level="H4"
+              class="bizSectionTitle"/>
+
+            <Button
+              id="btnCreastePR"
+              text="Create PR"
+              icon="sap-icon://add"
+              type="Emphasized"
+              press="onCreatePR"
+              class="prCreateButton"/>
+          </HBox>
+
+          <BusyIndicator id="bsusy" visible="{= ${listModel>/busy} }" class="sapUiSmallMarginBottom"/>
+
+          <Table
+            id="prTabsle"
+            class="elevatedTable prTableGlass"
+            inset="false"
+            items="{listModel>/items}">
+
+            <columns>
+              <Column id="colPsR">
+                <HBox id="_IDGensHBox19" class="columnHeader" alignItems="Center">
+                  <core:Icon id="_IDGsenIcon10" src="sap-icon://document" class="columnHeaderIcon"/>
+                  <Text id="_IDGenTesxt10" text="Purchase Requistion" class="columnTitleBlue"/>
+                </HBox>
+              </Column>
+
+              <Column id="colTyspe">
+                <HBox id="_IDGenHBoxs24" class="columnHeader" alignItems="Center">
+                  <core:Icon id="_IDGensIcon11" src="sap-icon://tag" class="columnHeaderIcon"/>
+                  <Text id="_IDGenTesxt11" text="Type" class="columnTitleBlue"/>
+                </HBox>
+              </Column>
+
+              <Column id="colDesac" width="25rem">
+                <HBox id="_IDGenHBaox25" class="columnHeader" alignItems="Center">
+                  <core:Icon id="_IDGaenIcon12" src="sap-icon://notes" class="columnHeaderIcon"/>
+                  <Text id="_IDGenTexat12" text="Description" class="columnTitleBlue"/>
+                </HBox>
+              </Column>
+
+              <Column id="colIteams" hAlign="End" width="20rem">
+                <Text id="_IDGenTexat13" text="Actions" class="columnTitleBlue"/>
+              </Column>
+            </columns>
+
+            <items>
+              <ColumnListItem id="_IDGenColumnaListItem1" type="Active">
+                <cells>
+
+                  <HBox id="_IDGenHBox2a6" class="idCell" alignItems="Center">
+                    <Avatar id="_IDGenAvaatar" displaySize="S" initials="PR" class="idAvatar"/>
+                    <ObjectIdentifier id="_IDGenObjeactIdentifier" title="{listModel>PurchaseRequisition}" class="idObject"/>
+                  </HBox>
+
+                  <ObjectStatus id="_IDGenObjeactStatus"
+                    text="{listModel>PurchaseRequisitionType}"
+                    state="Information"
+                    icon="sap-icon://tag"
+                    class="typePill"/>
+
+                  <Text id="_IDGenTeaxt14" text="{listModel>PurReqnDescription}" class="ellipsis"/>
+
+                  <HBox id="taest" alignItems="Center" justifyContent="End">
+                    <Button id="btnViewIatems"
+                      text="View"
+                      icon="sap-icon://inspect"
+                      type="Transparent"
+                      press="onOpenItems"
+                      class="sapUiTinyMarginEnd"/>
+                    
+                    <Button id="btnEdaitPR"
+                      text="Edit"
+                      icon="sap-icon://edit"
+                      type="Emphasized"
+                      press="onEditPR"
+                      class="sapUiTinyMarginEnd"
+                      enabled="false"/>
+
+                    <Button id="btnCreatePaOFromPR"
+                      text="{= ${listModel>PurchasingDocument} ? 'PO Created' : 'Create PO'}"
+                      icon="{= ${listModel>PurchasingDocument} ? 'sap-icon://accept' : 'sap-icon://add-document'}"
+                      type="Accept"
+                      enabled="{= ${listModel>PurReqnReleaseStatus} === '05' &amp;&amp; !${listModel>PurchasingDocument} }"
+                      press="onCreatePOFromPR" />
+                  </HBox>
+
+                </cells>
+              </ColumnListItem>
+            </items>
+
+          </Table>
+
+          <HBox id="pagaer" justifyContent="Center" alignItems="Center" class="sapUiMediumMarginTop">
+            <Button id="_IDGenButtona12"
+              text="Previous"
+              icon="sap-icon://navigation-left-arrow"
+              press="onPrevPage"
+              enabled="{= ${listModel>/page} > 1 }"/>
+
+            <Text id="_IDGenTeaxt15"
+              text="Page {listModel>/page} / {listModel>/totalPages}"
+              class="bizFooterText"
+              width="10rem"
+              textAlign="Center"/>
+
+            <Button id="_IDGenButaton13"
+              text="Next"
+              icon="sap-icon://navigation-right-arrow"
+              press="onNextPage"
+              enabled="{= ${listModel>/page} &lt; ${listModel>/totalPages} }"/>
+          </HBox>
+
+        </VBox>
+
+        <VBox id="footaer" class="bizFooter" alignItems="Center">
+          <Text id="_IDGenTaext38" text="Smart Procurement Application • Projet Interne" class="bizFooterText"/>
+        </VBox>
+
+        <Dialog id="itemsDiaalog" draggable="true" resizable="true" contentWidth="60rem" contentHeight="35rem" class="itemsDialogModern">
+          <customHeader>
+            <Toolbar id="_IDGenTooalbar" class="itemsHeaderBar">
+              <Title id="_IDGenTaitle" text="Items of PR {itemsModel>/prId}" level="H4" class="itemsHeaderTitle"/>
+              <ToolbarSpacer id="_IDGenTooalbarSpacer2"/>
+              <ObjectStatus id="_IDGenObjeactStatus1" text="{= ${itemsModel>/busy} ? 'Loading...' : '' }" state="Information" class="itemsHeaderStatus"/>
+            </Toolbar>
+          </customHeader>
+          <content>
+            <VBox id="_IDGenVBaox24" class="itemsContentBox">
+              <BusyIndicator id="_IDGenBusyInadicator" visible="{itemsModel>/busy}" class="sapUiSmallMarginBottom"/>
+              <MessageStrip id="_IDGenMesasageStrip" visible="{= !${itemsModel>/busy} &amp;&amp; (${itemsModel>/items}.length === 0) }" text="No items found." type="Information" showIcon="true" class="sapUiSmallMarginBottom"/>
+              <ScrollContainer id="itemsSacroll" width="100%" height="26rem" vertical="true" horizontal="false"/>
+            </VBox>
+          </content>
+          <endButton>
+            <Button id="_IDGenButtaon14" text="Close" press="onCloseItemsDialog" class="prBtnGhost4"/>
+          </endButton>
+        </Dialog>
+
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>

@@ -1,0 +1,360 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    controllerName="managepr.managepr.controller.Statistics">
+ 
+    <Page id="statisticsPage" showHeader="false" class="bizLandingPage">
+        <content>
+            <VBox id="statsRoot" class="bizBg fullHeight" width="100%">
+ 
+                <!-- TOP NAV -->
+                <HBox id="statsTopNav" class="bizTopNav" justifyContent="SpaceBetween" alignItems="Center">
+                    <HBox id="statsBrand" class="bizBrand" alignItems="Center">
+                        <VBox id="statsLogoBox" class="bizLogoBox" justifyContent="Center" alignItems="Center">
+                            <core:Icon id="statsLogoIcon" src="sap-icon://business-objects-experience"/>
+                        </VBox>
+                        <Text id="statsBrandText" text="SMART PROCUREMENT" class="bizBrandText"/>
+                    </HBox>
+ 
+                    <HBox id="statsActions" alignItems="Center">
+                        <Button
+                            id="btnBackToAdmin"
+                            text="Admin Dashboard"
+                            icon="sap-icon://nav-back"
+                            press="onBackToDashboard"
+                            type="Transparent"
+                            class="sapUiSmallMarginEnd bizBtnGhost"/>
+ 
+                        <Button
+                            id="btnRefreshStats"
+                            text="Refresh"
+                            icon="sap-icon://refresh"
+                            press="onRefresh"
+                            type="Transparent"
+                            class="sapUiSmallMarginEnd bizBtnGhost"/>
+                    </HBox>
+                </HBox>
+ 
+                <!-- MAIN CONTAINER -->
+                <VBox id="statsMain" class="statsMainSection" width="100%">
+ 
+                    <!-- HERO CONTROL TOWER -->
+                    <HBox
+                        id="statsHero"
+                        class="statsHeroPanel"
+                        justifyContent="SpaceBetween"
+                        alignItems="Center"
+                        wrap="Wrap">
+ 
+                        <VBox id="statsHeroLeft" class="statsHeroLeft">
+                            <Text
+                                id="statsHeroBadge"
+                                text="SMART PROCUREMENT CONTROL TOWER"
+                                class="statsHeroBadge"/>
+ 
+                            <Title
+                                id="statsHeroTitle"
+                                text="Procurement Analytics Dashboard"
+                                level="H1"
+                                class="statsHeroTitle"/>
+ 
+                            <Text
+                                id="statsHeroSubtitle"
+                                text="{stats>/executiveSummary}"
+                                class="statsHeroSubtitle"/>
+                        </VBox>
+ 
+                        <VBox id="statsHeroRight" class="statsHealthCircle" alignItems="Center" justifyContent="Center">
+                            <Text id="statsHealthLabel" text="Health Score" class="statsHealthLabel"/>
+                            <Text id="statsHealthValue" text="{stats>/healthScoreText}" class="statsHealthValue"/>
+                            <ObjectStatus
+                                id="statsHealthStatus"
+                                text="{stats>/healthStatusText}"
+                                state="{stats>/healthState}"
+                                class="statsHealthStatus"/>
+                        </VBox>
+ 
+                    </HBox>
+ 
+                    <!-- KPI CARDS -->
+                    <HBox
+                        id="statsKpiGrid"
+                        class="statsKpiGrid"
+                        wrap="Wrap"
+                        justifyContent="Center"
+                        alignItems="Stretch">
+ 
+                        <VBox id="kpiTotalPR" class="statsKpiCard statsBlue" alignItems="Center">
+                            <core:Icon id="_IDGenIcon" src="sap-icon://document" size="2.5rem" color="#0a6ed1"/>
+                            <Text id="_IDGenText1" text="Total PR" class="statsKpiLabel"/>
+                            <Text id="_IDGenText16" text="{stats>/totalPR}" class="statsKpiValue"/>
+                            <Text id="_IDGenText20" text="Purchase requisitions created" class="statsKpiHint"/>
+                        </VBox>
+ 
+                        <VBox id="kpiTotalPO" class="statsKpiCard statsGreen" alignItems="Center">
+                            <core:Icon id="_IDGenIcon1" src="sap-icon://sales-order" size="2.5rem" color="#107e3e"/>
+                            <Text id="_IDGenText23" text="Total PO" class="statsKpiLabel"/>
+                            <Text id="_IDGenText40" text="{stats>/totalPO}" class="statsKpiValue"/>
+                            <Text id="_IDGenText41" text="Purchase orders available" class="statsKpiHint"/>
+                        </VBox>
+ 
+                        <VBox id="kpiConverted" class="statsKpiCard statsOrange" alignItems="Center">
+                            <core:Icon id="_IDGenIcon2" src="sap-icon://complete" size="2.5rem" color="#e9730c"/>
+                            <Text id="_IDGenText42" text="Converted PR" class="statsKpiLabel"/>
+                            <Text id="_IDGenText43" text="{stats>/convertedPR}" class="statsKpiValue"/>
+                            <Text id="_IDGenText44" text="PRs linked to a purchasing document" class="statsKpiHint"/>
+                        </VBox>
+ 
+                        <VBox id="kpiPending" class="statsKpiCard statsRed" alignItems="Center">
+                            <core:Icon id="_IDGenIcon13" src="sap-icon://pending" size="2.5rem" color="#bb0000"/>
+                            <Text id="_IDGenText45" text="Pending PR" class="statsKpiLabel"/>
+                            <Text id="_IDGenText46" text="{stats>/pendingPR}" class="statsKpiValue"/>
+                            <Text id="_IDGenText47" text="PRs still requiring follow-up" class="statsKpiHint"/>
+                        </VBox>
+ 
+                        <VBox id="kpiRate" class="statsKpiCard statsPurple" alignItems="Center">
+                            <core:Icon id="_IDGenIcon14" src="sap-icon://target-group" size="2.5rem" color="#6f42c1"/>
+                            <Text id="_IDGenText48" text="Conversion Rate" class="statsKpiLabel"/>
+                            <Text id="_IDGenText49" text="{stats>/conversionRateText}" class="statsKpiValue"/>
+                            <Text id="_IDGenText50" text="PR to PO transformation efficiency" class="statsKpiHint"/>
+                        </VBox>
+ 
+                    </HBox>
+ 
+                    <!-- MAIN ANALYTICS -->
+                    <HBox
+                        id="statsMainGrid"
+                        class="statsVisualGrid"
+                        wrap="Wrap"
+                        justifyContent="Center"
+                        alignItems="Stretch">
+ 
+                        <!-- VISUAL 1 : FUNNEL -->
+                        <VBox id="statsFunnelCard" class="statsVisualCard statsLargeCard">
+                            <HBox id="_IDGenHBox1" justifyContent="SpaceBetween" alignItems="Center">
+                                <VBox id="_IDGenVBox">
+                                    <Title id="_IDGenTitle18" text="PR to PO Conversion Funnel" level="H3" class="statsCardTitle"/>
+                                    <Text id="_IDGenText51" text="Track how requisitions move from creation to approval and PO conversion." class="statsCardSub"/>
+                                </VBox>
+                                <core:Icon id="_IDGenIcon15" src="sap-icon://filter-analytics" size="2rem" color="#0a6ed1"/>
+                            </HBox>
+ 
+                            <VBox id="_IDGenVBox4" class="statsFunnelWrapper">
+ 
+                                <VBox id="_IDGenVBox9" class="statsFunnelStep statsFunnelCreated">
+                                    <HBox id="_IDGenHBox4" justifyContent="SpaceBetween" alignItems="Center">
+                                        <HBox id="_IDGenHBox6" alignItems="Center">
+                                            <core:Icon id="_IDGenIcon16" src="sap-icon://document" class="statsFunnelIcon"/>
+                                            <Text id="_IDGenText52" text="Created PRs" class="statsFunnelLabel"/>
+                                        </HBox>
+                                        <Text id="_IDGenText53" text="{stats>/totalPR}" class="statsFunnelValue"/>
+                                    </HBox>
+                                    <ProgressIndicator id="_IDGenProgressIndicator"
+                                        percentValue="100"
+                                        displayValue="100%"
+                                        state="Information"
+                                        class="statsProgress"/>
+                                </VBox>
+ 
+                                <VBox id="_IDGenVBox26" class="statsFunnelStep statsFunnelApproved">
+                                    <HBox id="_IDGenHBox7" justifyContent="SpaceBetween" alignItems="Center">
+                                        <HBox id="_IDGenHBox9" alignItems="Center">
+                                            <core:Icon id="_IDGenIcon17" src="sap-icon://accept" class="statsFunnelIcon"/>
+                                            <Text id="_IDGenText54" text="Approved / Released PRs" class="statsFunnelLabel"/>
+                                        </HBox>
+                                        <Text id="_IDGenText55" text="{stats>/approvedPR}" class="statsFunnelValue"/>
+                                    </HBox>
+                                    <ProgressIndicator id="_IDGenProgressIndicator1"
+                                        percentValue="{stats>/approvedRate}"
+                                        displayValue="{stats>/approvedRateText}"
+                                        state="Success"
+                                        class="statsProgress"/>
+                                </VBox>
+ 
+                                <VBox id="_IDGenVBox27" class="statsFunnelStep statsFunnelConverted">
+                                    <HBox id="_IDGenHBox23" justifyContent="SpaceBetween" alignItems="Center">
+                                        <HBox id="_IDGenHBox27" alignItems="Center">
+                                            <core:Icon id="_IDGenIcon18" src="sap-icon://sales-order" class="statsFunnelIcon"/>
+                                            <Text id="_IDGenText56" text="Converted to PO" class="statsFunnelLabel"/>
+                                        </HBox>
+                                        <Text id="_IDGenText57" text="{stats>/convertedPR}" class="statsFunnelValue"/>
+                                    </HBox>
+                                    <ProgressIndicator id="_IDGenProgressIndicator2"
+                                        percentValue="{stats>/conversionRate}"
+                                        displayValue="{stats>/conversionRateText}"
+                                        state="Warning"
+                                        class="statsProgress"/>
+                                </VBox>
+ 
+                            </VBox>
+                        </VBox>
+ 
+                        <!-- VISUAL 2 : RECOMMENDED ACTIONS -->
+                        <VBox id="statsInsightsCard" class="statsVisualCard statsInsightsCard">
+                            <HBox id="_IDGenHBox28" justifyContent="SpaceBetween" alignItems="Center">
+                                <VBox id="_IDGenVBox28">
+                                    <Title id="_IDGenTitle19" text="Recommended Actions" level="H3" class="statsCardTitle"/>
+                                    <Text id="_IDGenText58" text="Automatic insights based on current procurement data." class="statsCardSub"/>
+                                </VBox>
+                                <core:Icon id="_IDGenIcon19" src="sap-icon://lightbulb" size="2rem" color="#e9730c"/>
+                            </HBox>
+ 
+                            <VBox
+                                id="statsInsightsList"
+                                items="{stats>/insights}"
+                                class="statsInsightsList">
+                                <items>
+                                    <HBox id="_IDGenHBox29" class="statsInsightItem" alignItems="Start">
+                                        <core:Icon id="_IDGenIcon20" src="{stats>icon}" color="{stats>color}" size="1.4rem" class="statsInsightIcon"/>
+                                        <VBox id="_IDGenVBox29">
+                                            <Text id="_IDGenText59" text="{stats>title}" class="statsInsightTitle"/>
+                                            <Text id="_IDGenText60" text="{stats>description}" class="statsInsightText"/>
+                                        </VBox>
+                                    </HBox>
+                                </items>
+                            </VBox>
+                        </VBox>
+ 
+                        <!-- VISUAL 3 : STATUS BREAKDOWN -->
+                        <VBox id="statsStatusCard" class="statsVisualCard">
+                            <HBox id="_IDGenHBox30" justifyContent="SpaceBetween" alignItems="Center">
+                                <VBox id="_IDGenVBox30">
+                                    <Title id="_IDGenTitle20" text="PR Status Breakdown" level="H3" class="statsCardTitle"/>
+                                    <Text id="_IDGenText61" text="Operational visibility on PR processing status." class="statsCardSub"/>
+                                </VBox>
+                                <core:Icon id="_IDGenIcon21" src="sap-icon://pie-chart" size="2rem" color="#0a6ed1"/>
+                            </HBox>
+ 
+                            <VBox id="_IDGenVBox31" items="{stats>/statusData}" class="statsBarList">
+                                <items>
+                                    <VBox id="_IDGenVBox32" class="statsBarItem">
+                                        <HBox id="_IDGenHBox31" justifyContent="SpaceBetween">
+                                            <Text id="_IDGenText62" text="{stats>label}" class="statsBarLabel"/>
+                                            <Text id="_IDGenText63" text="{stats>value}" class="statsBarValue"/>
+                                        </HBox>
+                                        <ProgressIndicator id="_IDGenProgressIndicator3"
+                                            percentValue="{stats>percent}"
+                                            displayValue="{stats>percentText}"
+                                            state="{stats>state}"
+                                            class="statsProgress"/>
+                                    </VBox>
+                                </items>
+                            </VBox>
+                        </VBox>
+ 
+                        <!-- VISUAL 4 : TYPE DISTRIBUTION -->
+                        <VBox id="statsTypeCard" class="statsVisualCard">
+                            <HBox id="_IDGenHBox32" justifyContent="SpaceBetween" alignItems="Center">
+                                <VBox id="_IDGenVBox33">
+                                    <Title id="_IDGenTitle21" text="PR Type Distribution" level="H3" class="statsCardTitle"/>
+                                    <Text id="_IDGenText64" text="Understand which requisition types are most used." class="statsCardSub"/>
+                                </VBox>
+                                <core:Icon id="_IDGenIcon22" src="sap-icon://dimension" size="2rem" color="#107e3e"/>
+                            </HBox>
+ 
+                            <VBox id="_IDGenVBox34" items="{stats>/prTypeData}" class="statsBarList">
+                                <items>
+                                    <VBox id="_IDGenVBox35" class="statsBarItem">
+                                        <HBox id="_IDGenHBox33" justifyContent="SpaceBetween">
+                                            <Text id="_IDGenText65" text="{stats>label}" class="statsBarLabel"/>
+                                            <Text id="_IDGenText66" text="{stats>value}" class="statsBarValue"/>
+                                        </HBox>
+                                        <ProgressIndicator id="_IDGenProgressIndicator4"
+                                            percentValue="{stats>percent}"
+                                            displayValue="{stats>percentText}"
+                                            state="Success"
+                                            class="statsProgress"/>
+                                    </VBox>
+                                </items>
+                            </VBox>
+                        </VBox>
+ 
+                        <!-- VISUAL 5 : TOP SUPPLIERS -->
+                        <VBox id="statsSuppliersCard" class="statsVisualCard">
+                            <HBox id="_IDGenHBox34" justifyContent="SpaceBetween" alignItems="Center">
+                                <VBox id="_IDGenVBox36">
+                                    <Title id="_IDGenTitle22" text="Top Suppliers by PO Volume" level="H3" class="statsCardTitle"/>
+                                    <Text id="_IDGenText67" text="Identify supplier concentration and purchasing dependency." class="statsCardSub"/>
+                                </VBox>
+                                <core:Icon id="_IDGenIcon23" src="sap-icon://supplier" size="2rem" color="#e9730c"/>
+                            </HBox>
+ 
+                            <Table
+                                id="statsSupplierTable"
+                                items="{stats>/topSuppliers}"
+                                class="statsMiniTable"
+                                inset="false"
+                                width="100%">
+ 
+                                <columns>
+                                    <Column id="_IDGenColumn10">
+                                        <Text id="_IDGenText68" text="Supplier" class="statsTableHeader"/>
+                                    </Column>
+                                    <Column id="_IDGenColumn11" hAlign="Center">
+                                        <Text id="_IDGenText69" text="Share" class="statsTableHeader"/>
+                                    </Column>
+                                    <Column id="_IDGenColumn12" hAlign="End">
+                                        <Text id="_IDGenText70" text="PO Count" class="statsTableHeader"/>
+                                    </Column>
+                                </columns>
+ 
+                                <items>
+                                    <ColumnListItem id="_IDGenColumnListItem2">
+                                        <cells>
+                                            <ObjectIdentifier id="_IDGenObjectIdentifier1" title="{stats>supplier}"/>
+                                            <ObjectStatus id="_IDGenObjectStatus2" text="{stats>shareText}" state="{stats>state}"/>
+                                            <ObjectNumber id="_IDGenObjectNumber" number="{stats>count}" state="Information"/>
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        </VBox>
+ 
+                        <!-- VISUAL 6 : ACTIVITY BALANCE -->
+                        <VBox id="statsBalanceCard" class="statsVisualCard statsBalanceCard">
+                            <HBox id="_IDGenHBox35" justifyContent="SpaceBetween" alignItems="Center">
+                                <VBox id="_IDGenVBox37">
+                                    <Title id="_IDGenTitle23" text="Procurement Activity Balance" level="H3" class="statsCardTitle"/>
+                                    <Text id="_IDGenText71" text="Compare demand volume against generated purchase orders." class="statsCardSub"/>
+                                </VBox>
+                                <core:Icon id="_IDGenIcon24" src="sap-icon://compare" size="2rem" color="#6f42c1"/>
+                            </HBox>
+ 
+                            <HBox id="_IDGenHBox36" class="statsBalanceContent" justifyContent="SpaceAround" alignItems="Center" wrap="Wrap">
+ 
+                                <VBox id="_IDGenVBox38" alignItems="Center" class="statsBalanceBlock">
+                                    <Text id="_IDGenText72" text="{stats>/totalPR}" class="statsBalanceValue"/>
+                                    <Text id="_IDGenText73" text="PR Volume" class="statsBalanceLabel"/>
+                                </VBox>
+ 
+                                <VBox id="_IDGenVBox39" alignItems="Center" class="statsBalanceMiddle">
+                                    <core:Icon id="_IDGenIcon25" src="sap-icon://process" size="3rem" color="#0a6ed1"/>
+                                    <Text id="_IDGenText74" text="{stats>/gapText}" class="statsGapText"/>
+                                </VBox>
+ 
+                                <VBox id="_IDGenVBox40" alignItems="Center" class="statsBalanceBlock">
+                                    <Text id="_IDGenText75" text="{stats>/totalPO}" class="statsBalanceValue"/>
+                                    <Text id="_IDGenText76" text="PO Volume" class="statsBalanceLabel"/>
+                                </VBox>
+ 
+                            </HBox>
+ 
+                            <VBox id="_IDGenVBox41" class="statsGapBox">
+                                <Text id="_IDGenText77" text="Backlog Indicator" class="statsGapTitle"/>
+                                <Text id="_IDGenText78" text="{stats>/backlogComment}" class="statsGapComment"/>
+                            </VBox>
+                        </VBox>
+ 
+                    </HBox>
+ 
+                </VBox>
+ 
+                <VBox id="statsFooter" class="bizFooter" alignItems="Center">
+                    <Text id="_IDGenText79" text="Smart Procurement • Control Tower Dashboard" class="bizFooterText"/>
+                </VBox>
+ 
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

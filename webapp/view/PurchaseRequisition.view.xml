@@ -163,7 +163,7 @@
           <!-- ========== FOOTER ACTION ========== -->
           <HBox id="epoFosotserActions" justifyContent="End" class="sapUiMediumMarginTop">
               <Button id="sepoBtnCanscel" text="Cancel" type="Transparent" press="onNavBack" class="sapUiSmallMarginEnd"/>
-               <Button id="eposBtnSasve" text="Create Purchase Order" icon="sap-icon://accept" type="Emphasized" press="onCreatePR" class="prCreateButton"/>
+               <Button id="eposBtnSasve" text="Create Purchase Requistion" icon="sap-icon://accept" type="Emphasized" press="onCreatePR" class="prCreateButton"/>
           </HBox>
 
         </VBox>

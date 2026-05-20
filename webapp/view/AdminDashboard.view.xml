@@ -18,8 +18,7 @@
 
 </HBox>
           <HBox id="dashActions" alignItems="Center">
-            <Button id="btnBackToHome" text="Home" icon="sap-icon://home" press="onNavBack" type="Transparent" class="sapUiSmallMarginEnd"/>
-            <Button id="btnLogoust" text="Logout" icon="sap-icon://log" press="onLogout" class="bizBtnGhost"/>
+            <Button id="btnBackToHome" text="Home" icon="sap-icon://home" press="onNavBack" class="sapUiSmallMarginEnd"/>
           </HBox>
         </HBox>
 

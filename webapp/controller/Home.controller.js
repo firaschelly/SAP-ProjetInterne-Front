@@ -11,11 +11,11 @@ sap.ui.define([
 
     // ---- Navigation ----
     onGoAdmin: function () {
-      this._navTo("RouteAuth");
+      this._navTo("RouteAdminDashboard");
     },
 
     onGoCustomer: function () {
-      this._navTo("RouteAuth");
+      this._navTo("RouteCustomerDashboard");
     },
 
     onGoSupplier: function () {
